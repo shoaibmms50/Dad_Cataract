@@ -65,31 +65,37 @@
     @keyframes pulseHero {
       0%, 100% {
         transform: scale(1);
-        box-shadow: 0 16px 38px -8px rgba(29, 78, 216, 0.38), 0 0 0 0 rgba(37, 99, 235, 0.45);
+        border-color: #eab308;
+        box-shadow: 0 14px 32px -8px rgba(234, 179, 8, 0.35), 0 0 0 0 rgba(250, 204, 21, 0.35);
       }
       50% {
-        transform: scale(1.016);
-        box-shadow: 0 22px 48px -6px rgba(29, 78, 216, 0.55), 0 0 0 14px rgba(37, 99, 235, 0);
+        transform: scale(1.032);
+        border-color: #facc15;
+        box-shadow: 0 22px 46px -6px rgba(234, 179, 8, 0.52), 0 0 0 12px rgba(250, 204, 21, 0);
       }
     }
 
     .next-hero-pulse {
-      animation: pulseHero 2.2s ease-in-out infinite;
+      animation: pulseHero 3s ease-in-out infinite;
+      will-change: transform, box-shadow;
     }
 
     @keyframes pulseNextRow {
       0%, 100% {
-        transform: scale(1.015);
-        box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.32), 0 0 0 0 rgba(245, 158, 11, 0.45);
+        transform: scale(1);
+        border-color: #eab308;
+        box-shadow: 0 10px 24px -5px rgba(234, 179, 8, 0.32), 0 0 0 0 rgba(250, 204, 21, 0.35);
       }
       50% {
-        transform: scale(1.03);
-        box-shadow: 0 14px 32px -4px rgba(29, 78, 216, 0.48), 0 0 0 10px rgba(245, 158, 11, 0);
+        transform: scale(1.032);
+        border-color: #facc15;
+        box-shadow: 0 16px 34px -4px rgba(234, 179, 8, 0.48), 0 0 0 10px rgba(250, 204, 21, 0);
       }
     }
 
     .next-row-pulse {
-      animation: pulseNextRow 2.2s ease-in-out infinite;
+      animation: pulseNextRow 3s ease-in-out infinite;
+      will-change: transform, box-shadow;
     }
 
     /* Greyed-out, muted style for expired / past medicines */
@@ -443,11 +449,11 @@
 
         <!-- HERO CARD (8 Columns on Desktop): NEXT MEDICINE TO TAKE -->
         <div id="next-medicine-card"
-          class="lg:col-span-8 next-hero-pulse bg-white rounded-3xl p-6 sm:p-9 shadow-2xl border-4 border-blue-700 relative overflow-hidden">
+          class="lg:col-span-8 next-hero-pulse bg-white rounded-3xl p-6 sm:p-9 shadow-2xl border-4 border-yellow-500 relative overflow-hidden">
 
-          <!-- Top Status Banner -->
-          <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-200">
-            <span class="bg-blue-700 text-white text-xl sm:text-2xl font-black px-5 py-2 rounded-2xl uppercase tracking-wider">
+          <!-- Top Status Banner (hidden on mobile <= 640px) -->
+          <div class="hidden sm:flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-200">
+            <span class="bg-yellow-400 text-slate-950 border-2 border-yellow-600 text-xl sm:text-2xl font-black px-5 py-2 rounded-2xl uppercase tracking-wider">
               ▶ NEXT MEDICINE TO TAKE
             </span>
           </div>
@@ -461,7 +467,8 @@
         <!-- SECONDARY CARD (4 Columns on Desktop): RECENTLY TAKEN MEDICINE (SMALLER & MUTED) -->
         <div class="lg:col-span-4">
           <div class="bg-slate-200/80 rounded-3xl p-5 shadow-md border-2 border-slate-300 opacity-80">
-            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-300">
+            <!-- Section heading hidden on mobile <= 640px -->
+            <div class="hidden sm:flex items-center justify-between mb-3 pb-2 border-b border-slate-300">
               <span class="bg-slate-600 text-white text-sm font-extrabold px-3 py-1 rounded-xl uppercase tracking-wider">
                 Previous / Expired Slot
               </span>
@@ -674,6 +681,30 @@
       RIGHT: createExactSheetConfig("2026-12-04", "2026-12-26"),
       LEFT: createExactSheetConfig("2026-12-09", "2026-12-31")
     };
+
+    // Exact sheet end dates ("Take until: DD-MM-YYYY") per eye and medicine number
+    const EXACT_UNTIL_DATES = {
+      RIGHT: {
+        1: "03-01-2027",
+        2: "03-01-2027",
+        3: "25-01-2027",
+        4: "25-01-2027",
+        5: "18-12-2026",
+        6: "10-12-2026"
+      },
+      LEFT: {
+        1: "08-01-2027",
+        2: "08-01-2027",
+        3: "30-01-2027",
+        4: "30-01-2027",
+        5: "23-12-2026",
+        6: "15-12-2026"
+      }
+    };
+
+    function getTakeUntilDateStr(eyeKey, medNumber) {
+      return (EXACT_UNTIL_DATES[eyeKey] && EXACT_UNTIL_DATES[eyeKey][medNumber]) || "";
+    }
 
     // Load saved user edits from localStorage (v3 key applies exact uploaded sheet rules)
     let scheduleConfig = loadScheduleConfig();
@@ -1195,6 +1226,67 @@
 
       const { recentDose, nextDose } = findNextAndRecentDoses(eyeKey, now);
 
+      // Render Hero Next Medicine Card
+      const nextMedContent = document.getElementById("next-medicine-content");
+      if (nextDose) {
+        const untilStr = getTakeUntilDateStr(eyeKey, nextDose.med.number);
+        const diffMs = nextDose.scheduledDateTime.getTime() - now.getTime();
+        nextMedContent.innerHTML = `
+          ${renderMedicineImageHTML(nextDose.med, "w-44 h-56 sm:w-52 sm:h-64", false)}
+          <div class="flex-1 text-center sm:text-left space-y-3">
+            <div class="text-4xl sm:text-5xl font-black text-slate-950">
+              ${formatTime12Hour(nextDose.scheduledDateTime)}
+            </div>
+            <div class="text-xl sm:text-2xl font-extrabold text-slate-700">
+              ${formatReadableDate(nextDose.scheduledDateTime)}
+            </div>
+            <div class="text-3xl sm:text-4xl font-black text-blue-950">
+              ${nextDose.med.name}
+            </div>
+            <div class="inline-block bg-yellow-100 border-2 border-yellow-500 text-slate-950 font-black text-lg sm:text-xl px-4 py-2 rounded-2xl">
+              Take until: ${untilStr}
+            </div>
+            <div class="text-xl sm:text-2xl font-black text-amber-800 pt-1">
+              ${formatCountdown(diffMs)}
+            </div>
+          </div>
+        `;
+      } else {
+        nextMedContent.innerHTML = `
+          <div class="w-full py-8 text-center text-2xl font-black text-slate-700">
+            No upcoming medicines scheduled for ${eyeKey} EYE.
+          </div>
+        `;
+      }
+
+      // Render Smaller Recently Taken / Expired Slot Card
+      const recentMedContent = document.getElementById("recent-medicine-content");
+      if (recentDose) {
+        const recentUntilStr = getTakeUntilDateStr(eyeKey, recentDose.med.number);
+        recentMedContent.innerHTML = `
+          <div class="flex items-center gap-3.5">
+            ${renderMedicineImageHTML(recentDose.med, "w-16 h-20", true)}
+            <div class="space-y-1">
+              <div class="text-lg font-extrabold text-slate-700">
+                ${recentDose.med.name}
+              </div>
+              <div class="text-base font-bold text-slate-600">
+                ${formatTime12Hour(recentDose.scheduledDateTime)} · ${formatShortDate(recentDose.scheduledDateTime)}
+              </div>
+              <div class="text-sm font-bold text-slate-600">
+                Take until: ${recentUntilStr}
+              </div>
+            </div>
+          </div>
+        `;
+      } else {
+        recentMedContent.innerHTML = `
+          <div class="text-base font-bold text-slate-600 py-2">
+            No earlier dose recorded yet.
+          </div>
+        `;
+      }
+
       // -----------------------------------------------------------------------
       // TODAY'S FULL SCHEDULE TIMELINE
       // Order: 1. NEXT UP first -> 2. UPCOMING -> (Large Gap) -> 3. COMPLETED
@@ -1234,62 +1326,74 @@
 
         // 1. IMMEDIATE NEXT UP MEDICINE FIRST
         if (nextUpList.length > 0) {
-          timelineHTML += nextUpList.map(dose => `
-            <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-5 w-full sm:w-auto">
-                ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
-                <div>
-                  <span class="inline-block bg-blue-700 text-white font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
-                    ▶ NEXT UP
-                  </span>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-3xl sm:text-4xl font-black text-slate-950">
-                      ${formatTime12Hour(dose.scheduledDateTime)}
+          timelineHTML += nextUpList.map(dose => {
+            const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+            return `
+              <div class="next-row-pulse bg-yellow-50 border-4 border-yellow-500 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-5 w-full sm:w-auto">
+                  ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
+                  <div>
+                    <span class="inline-block bg-yellow-400 text-slate-950 border border-yellow-600 font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
+                      ▶ NEXT UP
                     </span>
-                    ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
-                  </div>
-                  <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
-                    ${dose.med.name}
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-3xl sm:text-4xl font-black text-slate-950">
+                        ${formatTime12Hour(dose.scheduledDateTime)}
+                      </span>
+                      ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
+                      ${dose.med.name}
+                    </div>
+                    <div class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1">
+                      Take until: ${untilStr}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="flex items-center gap-3 self-end sm:self-center">
-                <button onclick="markDoseAsTaken('${dose.id}')"
-                  class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
-                  ✓ Mark Taken
-                </button>
+                <div class="flex items-center gap-3 self-end sm:self-center">
+                  <button onclick="markDoseAsTaken('${dose.id}')"
+                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
+                    ✓ Mark Taken
+                  </button>
+                </div>
               </div>
-            </div>
-          `).join("");
+            `;
+          }).join("");
         }
 
         // 2. REMAINING UPCOMING MEDICINES
         if (upcomingList.length > 0) {
-          timelineHTML += upcomingList.map(dose => `
-            <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-              <div class="flex items-center gap-4 w-full sm:w-auto">
-                ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
-                <div>
-                  <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-2xl sm:text-3xl font-black text-slate-900">
-                      ${formatTime12Hour(dose.scheduledDateTime)}
-                    </span>
-                    ${dose.staggerOffsetMins > 0 ? `<span class="text-xs sm:text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
-                  </div>
-                  <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-0.5">
-                    ${dose.med.name}
+          timelineHTML += upcomingList.map(dose => {
+            const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+            return `
+              <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-4 w-full sm:w-auto">
+                  ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
+                  <div>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-2xl sm:text-3xl font-black text-slate-900">
+                        ${formatTime12Hour(dose.scheduledDateTime)}
+                      </span>
+                      ${dose.staggerOffsetMins > 0 ? `<span class="text-xs sm:text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
+                    </div>
+                    <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-0.5">
+                      ${dose.med.name}
+                    </div>
+                    <div class="text-base sm:text-lg font-bold text-slate-600 mt-0.5">
+                      Take until: ${untilStr}
+                    </div>
                   </div>
                 </div>
-              </div>
 
-              <div class="self-end sm:self-center">
-                <span class="bg-slate-200 text-slate-800 font-extrabold px-3 py-1 rounded-xl text-base">
-                  Upcoming
-                </span>
+                <div class="self-end sm:self-center">
+                  <span class="bg-slate-200 text-slate-800 font-extrabold px-3 py-1 rounded-xl text-base">
+                    Upcoming
+                  </span>
+                </div>
               </div>
-            </div>
-          `).join("");
+            `;
+          }).join("");
         }
 
         // 3. LARGE VISUAL GAP & COMPLETED MEDICINES AT THE VERY END
@@ -1299,27 +1403,33 @@
               <div class="text-sm sm:text-base font-black uppercase tracking-wider text-slate-500 px-1">
                 Completed / Time Passed Earlier Today
               </div>
-              ${completedList.map(dose => `
-                <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                  <div class="flex items-center gap-3.5 w-full sm:w-auto">
-                    ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
-                    <div>
-                      <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
-                        ${formatTime12Hour(dose.scheduledDateTime)}
-                      </div>
-                      <div class="text-base sm:text-lg font-bold text-slate-600">
-                        ${dose.med.name}
+              ${completedList.map(dose => {
+                const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                return `
+                  <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                    <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                      ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
+                      <div>
+                        <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
+                          ${formatTime12Hour(dose.scheduledDateTime)}
+                        </div>
+                        <div class="text-base sm:text-lg font-bold text-slate-600">
+                          ${dose.med.name}
+                        </div>
+                        <div class="text-sm font-semibold text-slate-500">
+                          Take until: ${untilStr}
+                        </div>
                       </div>
                     </div>
-                  </div>
 
-                  <div class="self-end sm:self-center">
-                    <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
-                      ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
-                    </span>
+                    <div class="self-end sm:self-center">
+                      <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
+                        ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
+                      </span>
+                    </div>
                   </div>
-                </div>
-              `).join("")}
+                `;
+              }).join("")}
             </div>
           `;
         }
