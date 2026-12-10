@@ -61,6 +61,46 @@
       animation: dueAlertPulse 2s infinite;
     }
 
+    /* Prominent Pulsating Animation for the Immediate Next Medicine */
+    @keyframes pulseHero {
+      0%, 100% {
+        transform: scale(1);
+        box-shadow: 0 16px 38px -8px rgba(29, 78, 216, 0.38), 0 0 0 0 rgba(37, 99, 235, 0.45);
+      }
+      50% {
+        transform: scale(1.016);
+        box-shadow: 0 22px 48px -6px rgba(29, 78, 216, 0.55), 0 0 0 14px rgba(37, 99, 235, 0);
+      }
+    }
+
+    .next-hero-pulse {
+      animation: pulseHero 2.2s ease-in-out infinite;
+    }
+
+    @keyframes pulseNextRow {
+      0%, 100% {
+        transform: scale(1.015);
+        box-shadow: 0 10px 25px -5px rgba(29, 78, 216, 0.32), 0 0 0 0 rgba(245, 158, 11, 0.45);
+      }
+      50% {
+        transform: scale(1.03);
+        box-shadow: 0 14px 32px -4px rgba(29, 78, 216, 0.48), 0 0 0 10px rgba(245, 158, 11, 0);
+      }
+    }
+
+    .next-row-pulse {
+      animation: pulseNextRow 2.2s ease-in-out infinite;
+    }
+
+    /* Greyed-out, muted style for expired / past medicines */
+    .expired-med-card {
+      opacity: 0.52;
+      filter: grayscale(85%);
+      background-color: #e2e8f0 !important;
+      border-color: #cbd5e1 !important;
+      transform: scale(0.985);
+    }
+
     /* Giant Eye Selection Buttons */
     .eye-choice-btn {
       transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s ease;
@@ -146,7 +186,7 @@
             Cataract Eye Drops Guide
           </h1>
           <p class="text-sm sm:text-base text-slate-300 font-medium">
-            5-Minute Gap Automatically Applied Between Drops
+            5-Minute Gap Between Same-Time Drops
           </p>
         </div>
       </div>
@@ -172,13 +212,10 @@
   <main class="flex-1 w-full max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10">
 
     <!-- =================================================================== -->
-    <!-- VIEW 1: INITIAL LANDING SCREEN (TWO MASSIVE EYE BUTTONS)            -->
+    <!-- VIEW 1: INITIAL LANDING SCREEN (TWO MASSIVE EYE BUTTONS + CALENDAR) -->
     <!-- =================================================================== -->
-    <section id="home-screen" class="flex flex-col items-center justify-center min-h-[68vh] gap-8">
+    <section id="home-screen" class="flex flex-col items-center justify-center gap-8">
       <div class="text-center max-w-3xl">
-        <span class="inline-block bg-cyan-900 text-white text-base sm:text-lg font-bold px-5 py-1.5 rounded-full mb-3 tracking-wide uppercase">
-          Step 1: Choose Which Eye
-        </span>
         <h2 class="text-3xl sm:text-5xl font-black text-slate-900 leading-tight">
           Tap <span class="text-blue-700 underline decoration-4 underline-offset-4">LEFT EYE</span> or <span class="text-emerald-700 underline decoration-4 underline-offset-4">RIGHT EYE</span>
         </h2>
@@ -189,10 +226,10 @@
 
         <!-- LEFT EYE MASSIVE BUTTON -->
         <button onclick="selectEye('LEFT')"
-          class="eye-choice-btn group relative bg-gradient-to-br from-blue-800 via-blue-900 to-slate-900 hover:from-blue-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border-4 border-blue-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[300px] sm:min-h-[360px]">
-          <div class="bg-blue-500/30 border-2 border-blue-300/60 rounded-full p-5 mb-4 group-hover:scale-110 transition-transform">
+          class="eye-choice-btn group relative bg-gradient-to-br from-blue-800 via-blue-900 to-slate-900 hover:from-blue-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-blue-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[280px] sm:min-h-[320px]">
+          <div class="bg-blue-500/30 border-2 border-blue-300/60 rounded-full p-4 mb-3 group-hover:scale-110 transition-transform">
             <!-- Left Eye Illustration -->
-            <svg class="w-20 h-20 sm:w-24 sm:h-24 text-cyan-300" viewBox="0 0 100 100" fill="none">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20 text-cyan-300" viewBox="0 0 100 100" fill="none">
               <path d="M8 50C25 22 75 22 92 50C75 78 25 78 8 50Z" stroke="currentColor" stroke-width="6" fill="#0f172a"/>
               <circle cx="50" cy="50" r="19" fill="#38bdf8"/>
               <circle cx="50" cy="50" r="9" fill="#020617"/>
@@ -200,24 +237,24 @@
             </svg>
           </div>
           <div>
-            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-3">
+            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-2">
               LEFT EYE
             </div>
-            <div class="inline-block bg-blue-950/90 border border-blue-300/50 text-cyan-200 text-lg sm:text-2xl font-bold px-5 py-2 rounded-2xl">
+            <div class="inline-block bg-blue-950/90 border border-blue-300/50 text-cyan-200 text-lg sm:text-xl font-bold px-4 py-1.5 rounded-2xl">
               Surgery: 9 Dec 2026
             </div>
           </div>
-          <div id="home-left-preview" class="mt-5 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2 rounded-xl w-full">
+          <div id="home-left-preview" class="mt-4 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2.5 rounded-xl w-full">
             Loading next drop...
           </div>
         </button>
 
         <!-- RIGHT EYE MASSIVE BUTTON -->
         <button onclick="selectEye('RIGHT')"
-          class="eye-choice-btn group relative bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 hover:from-emerald-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-12 shadow-2xl border-4 border-emerald-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[300px] sm:min-h-[360px]">
-          <div class="bg-emerald-500/30 border-2 border-emerald-300/60 rounded-full p-5 mb-4 group-hover:scale-110 transition-transform">
+          class="eye-choice-btn group relative bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 hover:from-emerald-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-emerald-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[280px] sm:min-h-[320px]">
+          <div class="bg-emerald-500/30 border-2 border-emerald-300/60 rounded-full p-4 mb-3 group-hover:scale-110 transition-transform">
             <!-- Right Eye Illustration -->
-            <svg class="w-20 h-20 sm:w-24 sm:h-24 text-emerald-300" viewBox="0 0 100 100" fill="none">
+            <svg class="w-16 h-16 sm:w-20 sm:h-20 text-emerald-300" viewBox="0 0 100 100" fill="none">
               <path d="M8 50C25 22 75 22 92 50C75 78 25 78 8 50Z" stroke="currentColor" stroke-width="6" fill="#0f172a"/>
               <circle cx="50" cy="50" r="19" fill="#34d399"/>
               <circle cx="50" cy="50" r="9" fill="#020617"/>
@@ -225,30 +262,147 @@
             </svg>
           </div>
           <div>
-            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-3">
+            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-2">
               RIGHT EYE
             </div>
-            <div class="inline-block bg-emerald-950/90 border border-emerald-300/50 text-emerald-200 text-lg sm:text-2xl font-bold px-5 py-2 rounded-2xl">
+            <div class="inline-block bg-emerald-950/90 border border-emerald-300/50 text-emerald-200 text-lg sm:text-xl font-bold px-4 py-1.5 rounded-2xl">
               Surgery: 4 Dec 2026
             </div>
           </div>
-          <div id="home-right-preview" class="mt-5 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2 rounded-xl w-full">
+          <div id="home-right-preview" class="mt-4 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2.5 rounded-xl w-full">
             Loading next drop...
           </div>
         </button>
 
       </div>
 
-      <!-- Helper Tools Row on Home Screen -->
-      <div class="flex flex-wrap items-center justify-center gap-4 mt-2">
+      <!-- ================================================================= -->
+      <!-- INTERACTIVE CALENDAR ON HOME PAGE (CHECK ANY DATE'S SCHEDULE)     -->
+      <!-- ================================================================= -->
+      <div class="w-full max-w-6xl bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-4 border-slate-300 mt-2">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
+          <div>
+            <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
+              📅 Check Schedule by Date
+            </h3>
+            <p class="text-base sm:text-lg text-slate-600 font-semibold">
+              Tap any date on the calendar to view all drops for that day.
+            </p>
+          </div>
+
+          <!-- Eye Selector Toggle inside Calendar -->
+          <div class="flex rounded-2xl bg-slate-200 p-1.5 gap-2 self-start md:self-center">
+            <button id="cal-eye-btn-RIGHT" onclick="setCalendarEye('RIGHT')"
+              class="px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer bg-emerald-800 text-white shadow">
+              RIGHT EYE
+            </button>
+            <button id="cal-eye-btn-LEFT" onclick="setCalendarEye('LEFT')"
+              class="px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer text-slate-800 hover:bg-white">
+              LEFT EYE
+            </button>
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 mt-6 items-start">
+          <!-- Left Side (5 cols): Interactive Month Calendar Grid -->
+          <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-300">
+            <div class="flex items-center justify-between mb-4">
+              <button onclick="changeCalendarMonth(-1)"
+                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer">
+                ◀
+              </button>
+              <div id="calendar-month-label" class="text-xl sm:text-2xl font-black text-slate-900">
+                December 2026
+              </div>
+              <button onclick="changeCalendarMonth(1)"
+                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer">
+                ▶
+              </button>
+            </div>
+
+            <!-- Weekday Headers -->
+            <div class="grid grid-cols-7 gap-1 text-center font-black text-slate-600 text-sm sm:text-base mb-2">
+              <div>Sun</div>
+              <div>Mon</div>
+              <div>Tue</div>
+              <div>Wed</div>
+              <div>Thu</div>
+              <div>Fri</div>
+              <div>Sat</div>
+            </div>
+
+            <!-- Calendar Days Grid -->
+            <div id="calendar-days-grid" class="grid grid-cols-7 gap-1.5">
+              <!-- Populated dynamically -->
+            </div>
+
+            <div class="mt-4 flex items-center justify-between">
+              <button onclick="jumpCalendarToToday()"
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-4 py-2 rounded-xl cursor-pointer">
+                Jump to Today
+              </button>
+              <span class="text-xs sm:text-sm font-bold text-slate-600">
+                ● = Active Drops
+              </span>
+            </div>
+          </div>
+
+          <!-- Right Side (7 cols): Entire Day's Schedule for Selected Date & Eye -->
+          <div class="lg:col-span-7 space-y-4">
+            <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-5 py-3.5 rounded-2xl">
+              <div id="calendar-selected-title" class="text-xl sm:text-2xl font-black text-amber-300">
+                RIGHT EYE — Thursday, 10 Dec 2026
+              </div>
+              <span id="calendar-selected-day-badge" class="bg-slate-700 text-cyan-200 font-bold text-sm sm:text-base px-3 py-1 rounded-xl">
+                Day 7 Post-Op
+              </span>
+            </div>
+
+            <div id="calendar-day-schedule-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+              <!-- Populated dynamically -->
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- ================================================================= -->
+      <!-- BOTTOM OF HOME PAGE: EDIT SHEET & TEST/SIMULATE TIME BUTTONS      -->
+      <!-- ================================================================= -->
+      <div class="w-full max-w-5xl pt-4 pb-6 border-t-2 border-slate-300 flex flex-wrap items-center justify-center gap-4">
         <button onclick="openScheduleEditor()"
-          class="bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-400 font-bold text-lg px-6 py-3 rounded-2xl shadow-md transition cursor-pointer flex items-center gap-2">
-          <span>⚙️ Edit Sheet Timings</span>
+          class="bg-slate-900 hover:bg-slate-800 text-white border-2 border-slate-700 font-extrabold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg transition cursor-pointer flex items-center gap-2">
+          <span>⚙️ Edit Sheet Dates & Timings (Both Eyes)</span>
         </button>
         <button onclick="toggleSimPanel()"
-          class="bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-400 font-bold text-lg px-6 py-3 rounded-2xl shadow-md transition cursor-pointer flex items-center gap-2">
-          <span>🕒 Test Another Date / Time</span>
+          class="bg-white hover:bg-slate-100 text-slate-900 border-2 border-slate-400 font-extrabold text-lg sm:text-xl px-7 py-4 rounded-2xl shadow-lg transition cursor-pointer flex items-center gap-2">
+          <span>🕒 Test / Simulate Time</span>
         </button>
+      </div>
+
+      <!-- COLLAPSIBLE DATE/TIME SIMULATOR BAR (ON HOME PAGE BOTTOM) -->
+      <div id="sim-panel" class="hidden w-full max-w-5xl bg-amber-50 border-4 border-amber-500 rounded-3xl p-6 shadow-2xl">
+        <div class="flex flex-col md:flex-row items-center justify-between gap-4">
+          <div>
+            <h4 class="text-xl sm:text-2xl font-black text-slate-900">
+              🕒 Date & Time Tester
+            </h4>
+            <p class="text-base text-slate-700 font-medium">
+              Test any date/time, or switch back to live real time.
+            </p>
+          </div>
+          <div class="flex flex-wrap items-center gap-3">
+            <input type="datetime-local" id="sim-datetime-input"
+              class="border-2 border-slate-400 rounded-xl px-4 py-2.5 text-lg font-bold bg-white text-slate-900" />
+            <button onclick="applySimulatedTime()"
+              class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-lg px-5 py-2.5 rounded-xl shadow cursor-pointer">
+              Set Time
+            </button>
+            <button onclick="resetToLiveTime()"
+              class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-lg px-5 py-2.5 rounded-xl shadow cursor-pointer">
+              Use Live Real Time
+            </button>
+          </div>
+        </div>
       </div>
     </section>
 
@@ -262,7 +416,7 @@
         <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-start">
           <button onclick="showHomeScreen()"
             class="bg-slate-800 hover:bg-slate-700 text-white font-extrabold text-lg sm:text-xl px-5 py-3.5 rounded-2xl shadow transition cursor-pointer flex items-center gap-2">
-            <span>← Back</span>
+            <span>← Home</span>
           </button>
 
           <div id="active-eye-badge" class="px-5 py-2.5 rounded-2xl font-black text-2xl sm:text-3xl tracking-wide uppercase">
@@ -270,10 +424,10 @@
           </div>
         </div>
 
-        <!-- Quick Eye Switch Buttons + Post-op Day Info -->
+        <!-- Surgery Date Info & Switch Button -->
         <div class="flex flex-wrap items-center justify-center gap-3 w-full md:w-auto">
-          <span id="post-op-day-label" class="bg-amber-100 text-amber-950 border-2 border-amber-400 font-extrabold text-lg sm:text-xl px-4 py-2 rounded-xl">
-            Day 2 after Surgery
+          <span id="post-op-day-label" class="bg-slate-100 text-slate-900 border-2 border-slate-300 font-extrabold text-lg sm:text-xl px-4 py-2 rounded-xl">
+            Surgery: 9 Dec 2026
           </span>
           <button id="switch-eye-btn" onclick="switchOtherEye()"
             class="bg-indigo-700 hover:bg-indigo-600 text-white font-extrabold text-lg sm:text-xl px-5 py-3.5 rounded-2xl shadow transition cursor-pointer">
@@ -289,15 +443,13 @@
 
         <!-- HERO CARD (8 Columns on Desktop): NEXT MEDICINE TO TAKE -->
         <div id="next-medicine-card"
-          class="lg:col-span-8 bg-white rounded-3xl p-6 sm:p-8 shadow-2xl border-4 border-blue-700 relative overflow-hidden">
+          class="lg:col-span-8 next-hero-pulse bg-white rounded-3xl p-6 sm:p-9 shadow-2xl border-4 border-blue-700 relative overflow-hidden">
 
           <!-- Top Status Banner -->
           <div class="flex flex-wrap items-center justify-between gap-3 mb-6 pb-4 border-b-2 border-slate-200">
-            <div class="flex items-center gap-3">
-              <span class="bg-blue-700 text-white text-xl sm:text-2xl font-black px-5 py-2 rounded-2xl uppercase tracking-wider">
-                NEXT MEDICINE TO TAKE
-              </span>
-            </div>
+            <span class="bg-blue-700 text-white text-xl sm:text-2xl font-black px-5 py-2 rounded-2xl uppercase tracking-wider">
+              ▶ NEXT MEDICINE TO TAKE
+            </span>
 
             <!-- Speak Aloud Accessibility Button -->
             <button onclick="speakNextMedicine()"
@@ -312,31 +464,18 @@
           </div>
         </div>
 
-        <!-- SECONDARY CARD (4 Columns on Desktop): RECENTLY TAKEN MEDICINE (SMALLER) -->
-        <div class="lg:col-span-4 space-y-6">
-          <div class="bg-slate-100/95 rounded-3xl p-5 sm:p-6 shadow-lg border-2 border-slate-300">
-            <div class="flex items-center justify-between mb-4 pb-2 border-b border-slate-300">
-              <span class="bg-slate-700 text-white text-sm sm:text-base font-extrabold px-3.5 py-1 rounded-xl uppercase tracking-wider">
-                Recently Taken / Previous
+        <!-- SECONDARY CARD (4 Columns on Desktop): RECENTLY TAKEN MEDICINE (SMALLER & MUTED) -->
+        <div class="lg:col-span-4">
+          <div class="bg-slate-200/80 rounded-3xl p-5 shadow-md border-2 border-slate-300 opacity-80">
+            <div class="flex items-center justify-between mb-3 pb-2 border-b border-slate-300">
+              <span class="bg-slate-600 text-white text-sm font-extrabold px-3 py-1 rounded-xl uppercase tracking-wider">
+                Previous / Expired Slot
               </span>
-              <span class="text-slate-600 font-bold text-sm">Smaller View</span>
             </div>
 
             <div id="recent-medicine-content">
               <!-- Populated dynamically by JavaScript -->
             </div>
-          </div>
-
-          <!-- Quick Action Buttons -->
-          <div class="bg-white rounded-3xl p-5 shadow-md border-2 border-slate-200 flex flex-col gap-3">
-            <button onclick="openScheduleEditor()"
-              class="w-full bg-slate-800 hover:bg-slate-700 text-white font-bold text-lg py-3.5 px-4 rounded-2xl transition cursor-pointer">
-              ⚙️ Edit Sheet Dates & Timings
-            </button>
-            <button onclick="toggleSimPanel()"
-              class="w-full bg-slate-200 hover:bg-slate-300 text-slate-900 font-bold text-lg py-3.5 px-4 rounded-2xl transition cursor-pointer">
-              🕒 Test / Simulate Time
-            </button>
           </div>
         </div>
       </div>
@@ -346,14 +485,9 @@
       <!-- ================================================================= -->
       <div class="bg-white rounded-3xl p-6 sm:p-8 shadow-xl border-2 border-slate-300">
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-6 pb-4 border-b-2 border-slate-200">
-          <div>
-            <h3 id="timeline-heading" class="text-2xl sm:text-3xl font-black text-slate-900">
-              Today's Full Eye Drop Schedule
-            </h3>
-            <p class="text-base sm:text-lg text-slate-600 font-semibold mt-1">
-              Medicines at the same hour are ordered by number (1 → 6) with a <strong>5-minute gap</strong>.
-            </p>
-          </div>
+          <h3 id="timeline-heading" class="text-2xl sm:text-3xl font-black text-slate-900">
+            Today's Full Eye Drop Schedule
+          </h3>
           <div id="timeline-date-badge" class="bg-slate-900 text-amber-300 font-extrabold text-lg sm:text-xl px-4 py-2 rounded-2xl self-start sm:self-center">
             10 Dec 2026
           </div>
@@ -366,36 +500,10 @@
 
     </section>
 
-    <!-- =================================================================== -->
-    <!-- COLLAPSIBLE DATE/TIME SIMULATOR BAR (FOR EASY TESTING)              -->
-    <!-- =================================================================== -->
-    <div id="sim-panel" class="hidden mt-8 bg-amber-50 border-4 border-amber-500 rounded-3xl p-6 shadow-2xl">
-      <div class="flex flex-col md:flex-row items-center justify-between gap-4">
-        <div>
-          <h4 class="text-xl sm:text-2xl font-black text-slate-900">
-            🕒 Date & Time Tester (Check Any Day or Hour)
-          </h4>
-          <p class="text-base text-slate-700 font-medium">
-            Pick a date and time below to preview which medicine is due then, or click "Use Live Real Time".
-          </p>
-        </div>
-        <div class="flex flex-wrap items-center gap-3">
-          <input type="datetime-local" id="sim-datetime-input"
-            class="border-2 border-slate-400 rounded-xl px-4 py-2.5 text-lg font-bold bg-white text-slate-900" />
-          <button onclick="applySimulatedTime()"
-            class="bg-amber-500 hover:bg-amber-400 text-slate-950 font-black text-lg px-5 py-2.5 rounded-xl shadow cursor-pointer">
-            Set Time
-          </button>
-          <button onclick="resetToLiveTime()"
-            class="bg-slate-900 hover:bg-slate-800 text-white font-bold text-lg px-5 py-2.5 rounded-xl shadow cursor-pointer">
-            Use Live Real Time
-          </button>
-        </div>
-      </div>
-    </div>
-
   </main>
 
+  <!-- ===================================================================== -->
+  <!-- MODAL: CUSTOMIZE SHEET DATES & TIMINGS (FOR BOTH EYES)                -->
   <!-- ===================================================================== -->
   <!-- MODAL: CUSTOMIZE SHEET DATES & TIMINGS (FOR 1.FORTE, 2.MOXICIP, etc.) -->
   <!-- ===================================================================== -->
@@ -462,9 +570,6 @@
     /**
      * =========================================================================
      * 1. MEDICINE CATALOG & EXACT LOCAL ASSET FILENAMES
-     *    Place this HTML file inside:
-     *    C:\Users\PC\Desktop\Escalation Ladder Project - Claude\CATARACT DAD Prescription
-     *    so all relative image paths load directly!
      * =========================================================================
      */
     const MEDICINES = {
@@ -472,55 +577,43 @@
         number: 1,
         name: "1. Forte (Pred Forte)",
         shortName: "1. Forte",
-        subtitle: "Prednisolone Acetate Eye Drops",
         image: "1.Forte.jpeg",
-        accentColor: "#dc2626", // Red cap / Abbvie header
-        badgeBg: "bg-red-700 text-white"
+        accentColor: "#dc2626"
       },
       2: {
         number: 2,
         name: "2. Moxicip",
         shortName: "2. Moxicip",
-        subtitle: "Moxifloxacin Eye Drops 0.5%",
         image: "2.Moxicip.jpeg",
-        accentColor: "#db2777", // Pink box accent
-        badgeBg: "bg-pink-700 text-white"
+        accentColor: "#db2777"
       },
       3: {
         number: 3,
-        name: "3. Neparelief",
+        name: "3. Neparelief (Nepalact)",
         shortName: "3. Neparelief",
-        subtitle: "Nepafenac Eye Drops 0.1%",
         image: "3.Neparelief.jpeg",
-        accentColor: "#0284c7", // Sky blue accent
-        badgeBg: "bg-sky-700 text-white"
+        accentColor: "#0284c7"
       },
       4: {
         number: 4,
         name: "4. PH Tear Mega",
         shortName: "4. PH Tear",
-        subtitle: "Lubricating Eye Drops (Same time as 3. Neparelief)",
         image: "4.PHTear.jpeg",
-        accentColor: "#0d9488", // Teal accent
-        badgeBg: "bg-teal-700 text-white"
+        accentColor: "#0d9488"
       },
       5: {
         number: 5,
         name: "5. Dorpath",
         shortName: "5. Dorpath",
-        subtitle: "Dorzolamide Eye Drops 2% (8 AM & 8 PM for 15 Days)",
         image: "5.Dorpath.jpeg",
-        accentColor: "#047857", // Emerald green box
-        badgeBg: "bg-emerald-700 text-white"
+        accentColor: "#047857"
       },
       6: {
         number: 6,
         name: "6. Ointment (Chlorocol-H)",
         shortName: "6. Ointment",
-        subtitle: "Apply in BOTH Eyes at Night 11:00 PM (For 7 Days Only)",
         image: "6.Ointment.jpeg",
-        accentColor: "#4f46e5", // Indigo accent
-        badgeBg: "bg-indigo-700 text-white"
+        accentColor: "#4f46e5"
       }
     };
 
@@ -528,51 +621,59 @@
      * =========================================================================
      * 2. DEFAULT POST-CATARACT SURGERY SCHEDULE CONFIGURATION
      *    - Right Eye Surgery Date: 4 Dec 2026 ("2026-12-04")
+     *      -> 3. Neparelief & 4. PH Tear START ON 26-12-2026 ("2026-12-26")!
      *    - Left Eye Surgery Date : 9 Dec 2026 ("2026-12-09")
-     *    - 1. Forte, 2. Moxicip, 3. Neparelief use day-offset tapering blocks
-     *      (Day 1 = surgery date, Day 2 = surgery date + 1 day, etc.).
-     *    - 4. PH Tear automatically mirrors 3. Neparelief!
+     *      -> 3. Neparelief & 4. PH Tear START ON 31-12-2026 ("2026-12-31")!
+     *    - Clean on-the-hour timings (no 10:30 AM error).
      *    - 5. Dorpath: 08:00 and 20:00 for 15 days from surgery date of each eye.
      *    - 6. Ointment: 23:00 (11:00 PM) in BOTH eyes for 7 days from surgery date.
      * =========================================================================
      */
-    function createDefaultTaperingForEye(surgeryDateStr) {
+    function createDefaultTaperingForEye(surgeryDateStr, nepareliefStartDateStr) {
       return {
         surgeryDate: surgeryDateStr,
-        // 1. Forte (Steroid Tapering from Surgery Date)
+        nepareliefStartDate: nepareliefStartDateStr,
+        // 1. Forte (Clean on-the-hour tapering from Surgery Date, no 10:30 AM)
         med1: [
-          { label: "Week 1 (Days 1–7): 6 Times", startDay: 1, endDay: 7, times: ["08:00", "10:30", "13:00", "15:30", "18:00", "20:30"] },
+          { label: "Week 1 (Days 1–7): 6 Times", startDay: 1, endDay: 7, times: ["08:00", "10:00", "12:00", "14:00", "17:00", "20:00"] },
           { label: "Week 2 (Days 8–14): 4 Times", startDay: 8, endDay: 14, times: ["08:00", "12:00", "16:00", "20:00"] },
           { label: "Week 3 (Days 15–21): 3 Times", startDay: 15, endDay: 21, times: ["08:00", "14:00", "20:00"] },
           { label: "Week 4 (Days 22–28): 2 Times", startDay: 22, endDay: 28, times: ["08:00", "20:00"] },
           { label: "Week 5 (Days 29–35): 1 Time", startDay: 29, endDay: 35, times: ["08:00"] }
         ],
-        // 2. Moxicip (Antibiotic: 4 times a day for 14 days)
+        // 2. Moxicip (4 times a day for 15 days from surgery date)
         med2: [
-          { label: "Days 1–14: 4 Times Daily", startDay: 1, endDay: 14, times: ["08:00", "12:00", "16:00", "20:00"] }
+          { label: "Days 1–15: 4 Times Daily", startDay: 1, endDay: 15, times: ["08:00", "12:00", "16:00", "20:00"] }
         ],
-        // 3. Neparelief (NSAID: 3 times a day for 28 days; 4. PH Tear follows exact same!)
+        // 3. Neparelief / Nepalact (Starts on nepareliefStartDateStr: 26-12-2026 Right / 31-12-2026 Left)
+        // 4. PH Tear automatically mirrors this exact schedule!
         med3: [
-          { label: "Days 1–28: 3 Times Daily", startDay: 1, endDay: 28, times: ["08:00", "14:00", "20:00"] }
+          { label: "Weeks 1–4 from Neparelief Start (Days 1–28): 3 Times", startDay: 1, endDay: 28, times: ["08:00", "14:00", "20:00"] }
         ]
       };
     }
 
     const DEFAULT_SCHEDULE_CONFIG = {
-      RIGHT: createDefaultTaperingForEye("2026-12-04"),
-      LEFT: createDefaultTaperingForEye("2026-12-09")
+      RIGHT: createDefaultTaperingForEye("2026-12-04", "2026-12-26"),
+      LEFT: createDefaultTaperingForEye("2026-12-09", "2026-12-31")
     };
 
-    // Load saved user edits from localStorage if available
+    // Load saved user edits from localStorage (v2 key ensures clean migration with fixed Neparelief dates)
     let scheduleConfig = loadScheduleConfig();
     let selectedEye = null; // 'LEFT' | 'RIGHT' | null
     let simulatedDateTime = null; // null means use live system clock
-    let takenDosesMap = JSON.parse(localStorage.getItem("cataract_taken_doses_v1") || "{}");
+    let takenDosesMap = JSON.parse(localStorage.getItem("cataract_taken_doses_v2") || "{}");
     let currentEditorEye = "RIGHT";
+
+    // Calendar state on Home Page
+    let calendarSelectedEye = "RIGHT";
+    let calendarSelectedDateKey = toDateKey(getNow());
+    let calendarViewYear = getNow().getFullYear();
+    let calendarViewMonth = getNow().getMonth();
 
     function loadScheduleConfig() {
       try {
-        const saved = localStorage.getItem("cataract_schedule_config_v1");
+        const saved = localStorage.getItem("cataract_schedule_config_v2");
         if (saved) {
           return JSON.parse(saved);
         }
@@ -584,7 +685,7 @@
 
     function saveScheduleConfigToStorage() {
       try {
-        localStorage.setItem("cataract_schedule_config_v1", JSON.stringify(scheduleConfig));
+        localStorage.setItem("cataract_schedule_config_v2", JSON.stringify(scheduleConfig));
       } catch (e) {
         console.warn("Could not save schedule config:", e);
       }
@@ -599,13 +700,11 @@
       return simulatedDateTime ? new Date(simulatedDateTime.getTime()) : new Date();
     }
 
-    // Parse "YYYY-MM-DD" in local timezone midnight
     function parseLocalDate(dateStr) {
       const [y, m, d] = dateStr.split("-").map(Number);
       return new Date(y, m - 1, d, 0, 0, 0, 0);
     }
 
-    // Format Date object to "YYYY-MM-DD"
     function toDateKey(dateObj) {
       const y = dateObj.getFullYear();
       const m = String(dateObj.getMonth() + 1).padStart(2, "0");
@@ -613,15 +712,14 @@
       return `${y}-${m}-${d}`;
     }
 
-    // Calculate Post-Op Day Number (1 = Surgery Day, 2 = Next Day, etc.)
-    function getPostOpDayNumber(surgeryDateStr, targetDateObj) {
-      const surg = parseLocalDate(surgeryDateStr);
+    // Calculate Day Number relative to a start date string (1 = Start Date, 2 = Next Day, etc.)
+    function getRelativeDayNumber(startDateStr, targetDateObj) {
+      const start = parseLocalDate(startDateStr);
       const target = new Date(targetDateObj.getFullYear(), targetDateObj.getMonth(), targetDateObj.getDate());
-      const diffMs = target.getTime() - surg.getTime();
+      const diffMs = target.getTime() - start.getTime();
       return Math.floor(diffMs / (1000 * 60 * 60 * 24)) + 1;
     }
 
-    // Format Date nicely for visually weak reader: e.g., "Thursday, 10 Dec 2026"
     function formatReadableDate(dateObj) {
       return dateObj.toLocaleDateString("en-IN", {
         weekday: "long",
@@ -631,7 +729,6 @@
       });
     }
 
-    // Format Date short: e.g., "10 Dec 2026"
     function formatShortDate(dateObj) {
       return dateObj.toLocaleDateString("en-IN", {
         day: "numeric",
@@ -640,7 +737,6 @@
       });
     }
 
-    // Format Time in 12-hour AM/PM: e.g., "08:05 AM"
     function formatTime12Hour(dateObj, includeSeconds = false) {
       let hours = dateObj.getHours();
       const minutes = String(dateObj.getMinutes()).padStart(2, "0");
@@ -652,7 +748,6 @@
       return includeSeconds ? `${hrStr}:${minutes}:${seconds} ${ampm}` : `${hrStr}:${minutes} ${ampm}`;
     }
 
-    // Format human-friendly countdown duration
     function formatCountdown(diffMs) {
       if (diffMs <= 0 && diffMs > -120000) {
         return "DUE RIGHT NOW!";
@@ -681,31 +776,30 @@
     /**
      * =========================================================================
      * 4. CORE SCHEDULE GENERATOR FOR A GIVEN EYE & CALENDAR DATE
-     *    Implements all clinical rules:
-     *    - 1. Forte, 2. Moxicip, 3. Neparelief from sheet tapering
-     *    - 4. PH Tear = exact same dates & timings as 3. Neparelief
-     *    - 5. Dorpath = 08:00 & 20:00 for 15 days from that eye's surgery date
-     *    - 6. Ointment = 23:00 (11:00 PM) in BOTH eyes for 7 days from surgery
-     *    - SAME-TIME TIE-BREAKING: Sort by medicine number (1 -> 6) and
-     *      stagger consecutive same-slot drops by +5 minutes!
+     *    - 1. Forte & 2. Moxicip: Relative to surgeryDate
+     *    - 3. Neparelief & 4. PH Tear: Relative to nepareliefStartDate
+     *      (26 Dec 2026 for Right Eye; 31 Dec 2026 for Left Eye) -> ZERO entries before!
+     *    - 5. Dorpath: 08:00 & 20:00 for 15 days from surgeryDate
+     *    - 6. Ointment: 23:00 (11:00 PM) for 7 days from surgeryDate
+     *    - SAME-TIME TIE-BREAKING: Order by number (1 -> 6) with +5 min gap!
      * =========================================================================
      */
     function getScheduledDosesForDate(eyeKey, dateObj) {
       const eyeCfg = scheduleConfig[eyeKey];
-      const postOpDay = getPostOpDayNumber(eyeCfg.surgeryDate, dateObj);
+      const postOpDay = getRelativeDayNumber(eyeCfg.surgeryDate, dateObj);
+      const nepareliefDay = getRelativeDayNumber(eyeCfg.nepareliefStartDate, dateObj);
       const dateKey = toDateKey(dateObj);
 
-      // If before surgery day, no post-op drops yet
       if (postOpDay < 1) {
         return [];
       }
 
       const rawEntries = [];
 
-      // Helper to extract times from tapering blocks for a given postOpDay
-      const collectFromBlocks = (medNum, blocks) => {
+      const collectFromBlocks = (medNum, blocks, dayIndex) => {
+        if (dayIndex < 1) return;
         for (const block of blocks) {
-          if (postOpDay >= block.startDay && postOpDay <= block.endDay) {
+          if (dayIndex >= block.startDay && dayIndex <= block.endDay) {
             for (const timeStr of block.times) {
               rawEntries.push({ medNum, baseTimeStr: timeStr.trim() });
             }
@@ -713,17 +807,17 @@
         }
       };
 
-      // 1. Forte
-      collectFromBlocks(1, eyeCfg.med1);
+      // 1. Forte (from Surgery Date)
+      collectFromBlocks(1, eyeCfg.med1, postOpDay);
 
-      // 2. Moxicip
-      collectFromBlocks(2, eyeCfg.med2);
+      // 2. Moxicip (from Surgery Date)
+      collectFromBlocks(2, eyeCfg.med2, postOpDay);
 
-      // 3. Neparelief
-      collectFromBlocks(3, eyeCfg.med3);
-
-      // 4. PH Tear -> Exact same dates & timings as 3. Neparelief
-      collectFromBlocks(4, eyeCfg.med3);
+      // 3. Neparelief & 4. PH Tear (ONLY from nepareliefStartDate: 26 Dec Right / 31 Dec Left)
+      if (nepareliefDay >= 1) {
+        collectFromBlocks(3, eyeCfg.med3, nepareliefDay);
+        collectFromBlocks(4, eyeCfg.med3, nepareliefDay);
+      }
 
       // 5. Dorpath -> 2 times a day (08:00 and 20:00) for 15 days from surgery date of this eye
       if (postOpDay >= 1 && postOpDay <= 15) {
@@ -742,7 +836,6 @@
         if (!slotGroups[item.baseTimeStr]) {
           slotGroups[item.baseTimeStr] = [];
         }
-        // Prevent duplicate same medicine at exact same base slot
         if (!slotGroups[item.baseTimeStr].some(x => x.medNum === item.medNum)) {
           slotGroups[item.baseTimeStr].push(item);
         }
@@ -750,14 +843,12 @@
 
       const finalDoses = [];
 
-      // Process each time slot
       Object.keys(slotGroups).sort().forEach(baseTimeStr => {
-        // Sort strictly by Medicine Number (1 -> 2 -> 3 -> 4 -> 5 -> 6)
         const group = slotGroups[baseTimeStr].sort((a, b) => a.medNum - b.medNum);
         const [baseHr, baseMin] = baseTimeStr.split(":").map(Number);
 
         group.forEach((entry, indexInSlot) => {
-          const staggerMinutes = indexInSlot * 5; // 0 min, +5 min, +10 min, +15 min...
+          const staggerMinutes = indexInSlot * 5;
           const scheduledDateTime = new Date(
             dateObj.getFullYear(),
             dateObj.getMonth(),
@@ -784,7 +875,6 @@
         });
       });
 
-      // Sort chronologically by staggered scheduledDateTime, then medicine number
       finalDoses.sort((a, b) => {
         const diff = a.scheduledDateTime.getTime() - b.scheduledDateTime.getTime();
         return diff !== 0 ? diff : a.med.number - b.med.number;
@@ -793,13 +883,9 @@
       return finalDoses;
     }
 
-    /**
-     * Find the immediate NEXT medicine and the MOST RECENTLY TAKEN/PAST medicine
-     * across yesterday, today, and the next 7 days so edge cases around midnight work seamlessly.
-     */
     function findNextAndRecentDoses(eyeKey, now) {
       const windowDoses = [];
-      for (let offset = -2; offset <= 7; offset++) {
+      for (let offset = -2; offset <= 10; offset++) {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
         const dayDoses = getScheduledDosesForDate(eyeKey, d);
         windowDoses.push(...dayDoses);
@@ -807,8 +893,6 @@
 
       let recentDose = null;
       let nextDose = null;
-
-      // Grace window: if a dose was due up to 5 minutes ago and not yet marked taken, still show as NEXT (DUE NOW)
       const graceThresholdMs = now.getTime() - (5 * 60 * 1000);
 
       for (const dose of windowDoses) {
@@ -825,31 +909,28 @@
 
     /**
      * =========================================================================
-     * 5. IMAGE COMPONENT WITH CRISP FALLBACK FOR PREVIEW / MISSING FILE
+     * 5. IMAGE COMPONENT
      * =========================================================================
      */
-    function renderMedicineImageHTML(med, sizeClasses = "w-44 h-56 sm:w-52 sm:h-64") {
+    function renderMedicineImageHTML(med, sizeClasses = "w-44 h-56 sm:w-52 sm:h-64", isMuted = false) {
       return `
-        <div class="relative ${sizeClasses} rounded-2xl overflow-hidden bg-slate-100 border-4 shadow-md flex-shrink-0 flex items-center justify-center"
-             style="border-color: ${med.accentColor}">
+        <div class="relative ${sizeClasses} rounded-2xl overflow-hidden bg-slate-100 border-4 shadow-md flex-shrink-0 flex items-center justify-center ${isMuted ? 'grayscale opacity-75' : ''}"
+             style="border-color: ${isMuted ? '#94a3b8' : med.accentColor}">
           <img
             src="${med.image}"
             alt="${med.name}"
             class="w-full h-full object-contain bg-white p-1"
             onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';"
           />
-          <!-- Fallback graphic shown only if local file is viewed outside the folder -->
-          <div class="hidden w-full h-full flex-col items-center justify-center p-3 text-center bg-gradient-to-b from-white to-slate-100">
-            <div class="w-12 h-16 rounded-t-full rounded-b-lg border-4 flex items-center justify-center font-black text-2xl mb-2"
+          <div class="hidden w-full h-full flex-col items-center justify-center p-2 text-center bg-gradient-to-b from-white to-slate-100">
+            <div class="w-10 h-14 rounded-t-full rounded-b-lg border-4 flex items-center justify-center font-black text-xl mb-1"
                  style="border-color: ${med.accentColor}; color: ${med.accentColor}">
               ${med.number}
             </div>
-            <div class="font-black text-slate-900 text-sm sm:text-base leading-tight">${med.shortName}</div>
-            <div class="text-[11px] text-slate-500 mt-1 font-semibold">${med.image}</div>
+            <div class="font-black text-slate-900 text-xs sm:text-sm leading-tight">${med.shortName}</div>
           </div>
-          <!-- Corner Number Pill -->
-          <span class="absolute top-2 left-2 w-9 h-9 rounded-full font-black text-xl flex items-center justify-center text-white shadow"
-                style="background-color: ${med.accentColor}">
+          <span class="absolute top-1.5 left-1.5 w-8 h-8 rounded-full font-black text-lg flex items-center justify-center text-white shadow"
+                style="background-color: ${isMuted ? '#64748b' : med.accentColor}">
             ${med.number}
           </span>
         </div>
@@ -858,13 +939,13 @@
 
     /**
      * =========================================================================
-     * 6. UI RENDERING & LIVE UPDATE LOOP
+     * 6. UI RENDERING & HOME PAGE CALENDAR
      * =========================================================================
      */
     function updateAllUI() {
       const now = getNow();
 
-      // 1. Update Top Global Clock & Date
+      // Update Top Global Clock & Date
       document.getElementById("live-date-display").textContent = formatReadableDate(now);
       document.getElementById("live-time-display").textContent = formatTime12Hour(now, true);
 
@@ -875,11 +956,14 @@
         simIndicator.classList.add("hidden");
       }
 
-      // 2. Update Home Screen Quick Previews for both eyes
+      // Update Home Screen Quick Previews
       updateHomeCardPreview("LEFT", "home-left-preview", now);
       updateHomeCardPreview("RIGHT", "home-right-preview", now);
 
-      // 3. If an Eye Dashboard is open, render its details
+      // Update Home Calendar
+      renderHomeCalendar(now);
+
+      // Update Active Eye Dashboard if open
       if (selectedEye) {
         renderEyeDashboard(selectedEye, now);
       }
@@ -892,16 +976,194 @@
       if (nextDose) {
         el.innerHTML = `Next: <span class="text-white underline">${nextDose.med.shortName}</span> at <span class="text-white">${formatTime12Hour(nextDose.scheduledDateTime)}</span>`;
       } else {
-        el.textContent = "All scheduled drops completed!";
+        el.textContent = "No upcoming drops";
       }
     }
 
+    function setCalendarEye(eyeKey) {
+      calendarSelectedEye = eyeKey;
+      const rightBtn = document.getElementById("cal-eye-btn-RIGHT");
+      const leftBtn = document.getElementById("cal-eye-btn-LEFT");
+
+      rightBtn.className = eyeKey === "RIGHT"
+        ? "px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer bg-emerald-800 text-white shadow"
+        : "px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer text-slate-800 hover:bg-white";
+
+      leftBtn.className = eyeKey === "LEFT"
+        ? "px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer bg-blue-800 text-white shadow"
+        : "px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer text-slate-800 hover:bg-white";
+
+      renderHomeCalendar(getNow());
+    }
+
+    function changeCalendarMonth(delta) {
+      calendarViewMonth += delta;
+      if (calendarViewMonth > 11) {
+        calendarViewMonth = 0;
+        calendarViewYear++;
+      } else if (calendarViewMonth < 0) {
+        calendarViewMonth = 11;
+        calendarViewYear--;
+      }
+      renderHomeCalendar(getNow());
+    }
+
+    function jumpCalendarToToday() {
+      const now = getNow();
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      calendarSelectedDateKey = toDateKey(now);
+      renderHomeCalendar(now);
+    }
+
+    function selectCalendarDate(dateKey) {
+      calendarSelectedDateKey = dateKey;
+      renderHomeCalendar(getNow());
+    }
+
+    function renderHomeCalendar(now) {
+      const monthNames = ["January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"];
+      document.getElementById("calendar-month-label").textContent = `${monthNames[calendarViewMonth]} ${calendarViewYear}`;
+
+      const grid = document.getElementById("calendar-days-grid");
+      const firstDayOfMonth = new Date(calendarViewYear, calendarViewMonth, 1).getDay();
+      const daysInMonth = new Date(calendarViewYear, calendarViewMonth + 1, 0).getDate();
+      const todayKey = toDateKey(now);
+
+      let cellsHTML = "";
+
+      for (let i = 0; i < firstDayOfMonth; i++) {
+        cellsHTML += `<div class="h-12 sm:h-14"></div>`;
+      }
+
+      for (let day = 1; day <= daysInMonth; day++) {
+        const cellDate = new Date(calendarViewYear, calendarViewMonth, day);
+        const cellKey = toDateKey(cellDate);
+        const hasDoses = getScheduledDosesForDate(calendarSelectedEye, cellDate).length > 0;
+        const isSelected = cellKey === calendarSelectedDateKey;
+        const isToday = cellKey === todayKey;
+
+        let btnClass = "bg-white hover:bg-blue-50 text-slate-900 border-2 border-slate-200";
+        if (isSelected) {
+          btnClass = calendarSelectedEye === "RIGHT"
+            ? "bg-emerald-800 text-white border-4 border-amber-400 shadow-lg scale-105"
+            : "bg-blue-800 text-white border-4 border-amber-400 shadow-lg scale-105";
+        } else if (isToday) {
+          btnClass = "bg-amber-100 text-slate-950 border-2 border-amber-500 font-black";
+        }
+
+        cellsHTML += `
+          <button onclick="selectCalendarDate('${cellKey}')"
+            class="h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center font-extrabold text-base sm:text-lg transition cursor-pointer ${btnClass}">
+            <span>${day}</span>
+            ${hasDoses ? `<span class="text-[10px] leading-none ${isSelected ? 'text-amber-300' : 'text-emerald-600'}">●</span>` : `<span class="text-[10px] leading-none opacity-0">●</span>`}
+          </button>
+        `;
+      }
+
+      grid.innerHTML = cellsHTML;
+
+      // Render Selected Date's Full Schedule
+      const selectedDateObj = parseLocalDate(calendarSelectedDateKey);
+      const eyeCfg = scheduleConfig[calendarSelectedEye];
+      const postOpDay = getRelativeDayNumber(eyeCfg.surgeryDate, selectedDateObj);
+
+      document.getElementById("calendar-selected-title").textContent =
+        `${calendarSelectedEye} EYE — ${formatReadableDate(selectedDateObj)}`;
+
+      const dayBadge = document.getElementById("calendar-selected-day-badge");
+      if (postOpDay < 1) {
+        dayBadge.textContent = `Before Surgery (${formatShortDate(parseLocalDate(eyeCfg.surgeryDate))})`;
+      } else {
+        dayBadge.textContent = `Day ${postOpDay} Post-Op`;
+      }
+
+      const dayDoses = getScheduledDosesForDate(calendarSelectedEye, selectedDateObj);
+      const { nextDose } = findNextAndRecentDoses(calendarSelectedEye, now);
+      const listEl = document.getElementById("calendar-day-schedule-list");
+
+      if (dayDoses.length === 0) {
+        listEl.innerHTML = `
+          <div class="p-8 text-center bg-slate-100 rounded-2xl text-xl font-bold text-slate-600">
+            No drops scheduled for ${calendarSelectedEye} EYE on this date.
+          </div>
+        `;
+      } else {
+        listEl.innerHTML = dayDoses.map(dose => {
+          const isNext = nextDose && nextDose.id === dose.id;
+          const isExpired = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < now.getTime() - 5 * 60 * 1000);
+
+          if (isNext) {
+            return `
+              <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
+                <div class="flex items-center gap-4">
+                  ${renderMedicineImageHTML(dose.med, "w-20 h-24 sm:w-24 sm:h-28", false)}
+                  <div>
+                    <span class="inline-block bg-blue-700 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-lg uppercase mb-1">
+                      ▶ IMMEDIATE NEXT MEDICINE
+                    </span>
+                    <div class="text-2xl sm:text-3xl font-black text-slate-950">
+                      ${formatTime12Hour(dose.scheduledDateTime)}
+                    </div>
+                    <div class="text-xl sm:text-2xl font-black text-blue-900">
+                      ${dose.med.name}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `;
+          }
+
+          if (isExpired) {
+            return `
+              <div class="expired-med-card border-2 rounded-2xl p-3 flex items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  ${renderMedicineImageHTML(dose.med, "w-12 h-14", true)}
+                  <div>
+                    <div class="text-lg font-bold text-slate-600 line-through">
+                      ${formatTime12Hour(dose.scheduledDateTime)} — ${dose.med.shortName}
+                    </div>
+                  </div>
+                </div>
+                <span class="bg-slate-300 text-slate-600 font-bold px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                  Expired / Past
+                </span>
+              </div>
+            `;
+          }
+
+          return `
+            <div class="bg-white border-2 border-slate-300 rounded-2xl p-3.5 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3.5">
+                ${renderMedicineImageHTML(dose.med, "w-14 h-18", false)}
+                <div>
+                  <div class="text-xl sm:text-2xl font-black text-slate-900">
+                    ${formatTime12Hour(dose.scheduledDateTime)}
+                  </div>
+                  <div class="text-lg sm:text-xl font-extrabold text-slate-800">
+                    ${dose.med.name}
+                  </div>
+                </div>
+              </div>
+              <span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-xl text-sm">
+                Upcoming
+              </span>
+            </div>
+          `;
+        }).join("");
+      }
+    }
+
+    /**
+     * =========================================================================
+     * 7. EYE DASHBOARD RENDERING (CLEAN, HIGH CONTRAST, PULSATING NEXT DROP)
+     * =========================================================================
+     */
     function renderEyeDashboard(eyeKey, now) {
       const eyeCfg = scheduleConfig[eyeKey];
-      const postOpDay = getPostOpDayNumber(eyeCfg.surgeryDate, now);
       const isLeft = eyeKey === "LEFT";
 
-      // Update Top Eye Bar styling
       const badge = document.getElementById("active-eye-badge");
       badge.textContent = isLeft ? "👁️ LEFT EYE" : "👁️ RIGHT EYE";
       badge.className = isLeft
@@ -911,24 +1173,20 @@
       const switchBtn = document.getElementById("switch-eye-btn");
       switchBtn.textContent = isLeft ? "Switch to RIGHT EYE →" : "Switch to LEFT EYE →";
 
-      const postOpLabel = document.getElementById("post-op-day-label");
-      if (postOpDay < 1) {
-        postOpLabel.textContent = `Surgery on ${formatShortDate(parseLocalDate(eyeCfg.surgeryDate))}`;
-      } else {
-        postOpLabel.textContent = `Day ${postOpDay} after Surgery (${formatShortDate(parseLocalDate(eyeCfg.surgeryDate))})`;
-      }
+      document.getElementById("post-op-day-label").textContent =
+        `Surgery: ${formatShortDate(parseLocalDate(eyeCfg.surgeryDate))}`;
 
       const { recentDose, nextDose } = findNextAndRecentDoses(eyeKey, now);
 
       // -----------------------------------------------------------------------
-      // RENDER HERO CARD: NEXT MEDICINE TO TAKE
+      // HERO CARD: IMMEDIATE NEXT MEDICINE (PULSATING & EXTRA LARGE)
       // -----------------------------------------------------------------------
       const nextCard = document.getElementById("next-medicine-card");
       const nextContainer = document.getElementById("next-medicine-content");
 
       if (nextDose) {
         const diffMs = nextDose.scheduledDateTime.getTime() - now.getTime();
-        const isDueNow = diffMs <= 60 * 1000; // Within 1 minute or overdue in grace period
+        const isDueNow = diffMs <= 60 * 1000;
 
         if (isDueNow) {
           nextCard.classList.add("due-now-card", "bg-amber-50");
@@ -943,36 +1201,29 @@
 
         const gapNoteHTML = nextDose.staggerOffsetMins > 0
           ? `<div class="mt-2 inline-block bg-amber-200 text-amber-950 border border-amber-500 font-extrabold text-base sm:text-lg px-3.5 py-1 rounded-xl">
-               ⏱️ +${nextDose.staggerOffsetMins} min gap after previous drop (Slot ${nextDose.orderInGroup} of ${nextDose.groupSize})
+               ⏱️ +${nextDose.staggerOffsetMins} min gap after previous drop
              </div>`
-          : (nextDose.groupSize > 1
-              ? `<div class="mt-2 inline-block bg-blue-100 text-blue-950 font-bold text-base sm:text-lg px-3.5 py-1 rounded-xl">
-                   1st drop of ${nextDose.groupSize} (Wait 5 mins before next drop)
-                 </div>`
-              : "");
+          : "";
 
         nextContainer.innerHTML = `
-          ${renderMedicineImageHTML(nextDose.med, "w-44 h-56 sm:w-56 sm:h-68")}
+          ${renderMedicineImageHTML(nextDose.med, "w-48 h-60 sm:w-60 sm:h-72", false)}
 
           <div class="flex-1 text-center sm:text-left space-y-3 w-full">
             <div class="text-3xl sm:text-5xl font-black text-slate-950 leading-tight">
               ${nextDose.med.name}
             </div>
-            <div class="text-lg sm:text-xl font-bold text-slate-600">
-              ${nextDose.med.subtitle}
-            </div>
 
             <!-- HUGE DATE & TIME BOX -->
             <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-amber-400 shadow-inner">
               <div class="text-base sm:text-lg font-extrabold text-cyan-300 uppercase tracking-wider">
-                Scheduled Date & Time (${dayText})
+                ${dayText}
               </div>
               <div class="text-4xl sm:text-6xl font-black text-amber-300 tracking-wide mt-1">
                 ${formatTime12Hour(nextDose.scheduledDateTime)}
               </div>
             </div>
 
-            <!-- COUNTDOWN TIME LEFT -->
+            <!-- COUNTDOWN TIME LEFT & MARK TAKEN -->
             <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               <div class="px-4 py-2.5 rounded-2xl font-black text-2xl sm:text-3xl ${isDueNow ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-950 border-2 border-emerald-500'}">
                 ⏳ ${formatCountdown(diffMs)}
@@ -988,21 +1239,18 @@
           </div>
         `;
       } else {
-        nextCard.classList.remove("due-now-card", "bg-amber-50");
+        nextCard.classList.remove("due-now-card", "bg-amber-50", "next-hero-pulse");
         nextContainer.innerHTML = `
           <div class="py-10 text-center w-full">
             <div class="text-4xl sm:text-5xl font-black text-emerald-700 mb-3">
               🎉 All Drops Completed!
             </div>
-            <p class="text-xl sm:text-2xl text-slate-700 font-bold">
-              There are no more scheduled drops for the ${eyeKey} EYE in the upcoming days.
-            </p>
           </div>
         `;
       }
 
       // -----------------------------------------------------------------------
-      // RENDER SMALLER SECONDARY CARD: RECENTLY TAKEN MEDICINE
+      // SMALLER SECONDARY CARD: PREVIOUS / EXPIRED MEDICINE (GREYED OUT)
       // -----------------------------------------------------------------------
       const recentContainer = document.getElementById("recent-medicine-content");
       if (recentDose) {
@@ -1010,33 +1258,33 @@
         const recentDateLabel = isSameDay ? "Today" : formatShortDate(recentDose.scheduledDateTime);
 
         recentContainer.innerHTML = `
-          <div class="flex items-center gap-4">
-            ${renderMedicineImageHTML(recentDose.med, "w-20 h-24 sm:w-24 sm:h-28")}
+          <div class="flex items-center gap-3.5">
+            ${renderMedicineImageHTML(recentDose.med, "w-16 h-20", true)}
             <div class="space-y-1">
-              <div class="text-xl sm:text-2xl font-black text-slate-900 leading-snug">
+              <div class="text-lg sm:text-xl font-black text-slate-700 leading-snug">
                 ${recentDose.med.shortName}
               </div>
-              <div class="text-base sm:text-lg font-extrabold text-slate-700">
-                ${recentDateLabel} at <span class="text-blue-800 underline">${formatTime12Hour(recentDose.scheduledDateTime)}</span>
+              <div class="text-base font-bold text-slate-600">
+                ${recentDateLabel} at ${formatTime12Hour(recentDose.scheduledDateTime)}
               </div>
-              <div class="inline-block text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-lg ${recentDose.isTaken ? 'bg-emerald-200 text-emerald-950' : 'bg-slate-200 text-slate-700'}">
-                ${recentDose.isTaken ? '✓ Confirmed Taken' : 'Previous Scheduled Slot'}
+              <div class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-slate-300 text-slate-700">
+                ${recentDose.isTaken ? '✓ Taken' : 'Time Passed'}
               </div>
             </div>
           </div>
         `;
       } else {
         recentContainer.innerHTML = `
-          <p class="text-lg font-bold text-slate-500 py-4 text-center">
-            No earlier drops taken yet.
+          <p class="text-base font-bold text-slate-500 py-3 text-center">
+            No earlier drops today.
           </p>
         `;
       }
 
       // -----------------------------------------------------------------------
-      // RENDER TODAY'S FULL SCHEDULE TIMELINE
+      // TODAY'S FULL SCHEDULE TIMELINE (EXPIRED GREYED OUT, NEXT PULSATING)
       // -----------------------------------------------------------------------
-      document.getElementById("timeline-heading").textContent = `${eyeKey} EYE — Full Schedule for Today`;
+      document.getElementById("timeline-heading").textContent = `${eyeKey} EYE — Today's Schedule`;
       document.getElementById("timeline-date-badge").textContent = formatReadableDate(now);
 
       const todayDoses = getScheduledDosesForDate(eyeKey, now);
@@ -1051,28 +1299,70 @@
       } else {
         timelineList.innerHTML = todayDoses.map(dose => {
           const isNext = nextDose && nextDose.id === dose.id;
-          const isPast = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < now.getTime() - 5 * 60 * 1000);
-
-          let rowStyle = "bg-white border-2 border-slate-300";
-          let statusBadge = `<span class="bg-slate-200 text-slate-800 font-extrabold px-3 py-1 rounded-xl text-base">Upcoming</span>`;
+          const isExpired = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < now.getTime() - 5 * 60 * 1000);
 
           if (isNext) {
-            rowStyle = "bg-amber-50 border-4 border-blue-700 shadow-lg scale-[1.01]";
-            statusBadge = `<span class="bg-blue-700 text-white font-black px-4 py-1.5 rounded-xl text-base sm:text-lg animate-pulse">▶ NEXT UP</span>`;
-          } else if (isPast) {
-            rowStyle = "bg-slate-100/80 border-2 border-slate-200 opacity-75";
-            statusBadge = dose.isTaken
-              ? `<span class="bg-emerald-200 text-emerald-950 font-extrabold px-3 py-1 rounded-xl text-base">✓ Taken</span>`
-              : `<span class="bg-slate-300 text-slate-700 font-bold px-3 py-1 rounded-xl text-base">Completed</span>`;
+            return `
+              <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+                <div class="flex items-center gap-5 w-full sm:w-auto">
+                  ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
+                  <div>
+                    <span class="inline-block bg-blue-700 text-white font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
+                      ▶ IMMEDIATE NEXT DROP
+                    </span>
+                    <div class="flex flex-wrap items-center gap-2">
+                      <span class="text-3xl sm:text-4xl font-black text-slate-950">
+                        ${formatTime12Hour(dose.scheduledDateTime)}
+                      </span>
+                      ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
+                    </div>
+                    <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
+                      ${dose.med.name}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="flex items-center gap-3 self-end sm:self-center">
+                  <button onclick="markDoseAsTaken('${dose.id}')"
+                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
+                    ✓ Mark Taken
+                  </button>
+                </div>
+              </div>
+            `;
+          }
+
+          if (isExpired) {
+            return `
+              <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                  ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
+                  <div>
+                    <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
+                      ${formatTime12Hour(dose.scheduledDateTime)}
+                    </div>
+                    <div class="text-base sm:text-lg font-bold text-slate-600">
+                      ${dose.med.name}
+                    </div>
+                  </div>
+                </div>
+
+                <div class="self-end sm:self-center">
+                  <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
+                    ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
+                  </span>
+                </div>
+              </div>
+            `;
           }
 
           return `
-            <div class="${rowStyle} rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4 transition">
+            <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-4 w-full sm:w-auto">
-                ${renderMedicineImageHTML(dose.med, "w-16 h-20")}
+                ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
                 <div>
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="text-2xl sm:text-3xl font-black text-slate-950">
+                    <span class="text-2xl sm:text-3xl font-black text-slate-900">
                       ${formatTime12Hour(dose.scheduledDateTime)}
                     </span>
                     ${dose.staggerOffsetMins > 0 ? `<span class="text-xs sm:text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
@@ -1083,14 +1373,10 @@
                 </div>
               </div>
 
-              <div class="flex items-center gap-3 self-end sm:self-center">
-                ${statusBadge}
-                ${!dose.isTaken ? `
-                  <button onclick="markDoseAsTaken('${dose.id}')"
-                    class="bg-slate-800 hover:bg-emerald-700 text-white font-bold text-base px-4 py-2 rounded-xl cursor-pointer transition">
-                    Mark Taken
-                  </button>
-                ` : ""}
+              <div class="self-end sm:self-center">
+                <span class="bg-slate-200 text-slate-800 font-extrabold px-3 py-1 rounded-xl text-base">
+                  Upcoming
+                </span>
               </div>
             </div>
           `;
@@ -1100,7 +1386,7 @@
 
     /**
      * =========================================================================
-     * 7. USER INTERACTIONS: NAVIGATION, MARK TAKEN, VOICE READOUT & SIMULATOR
+     * 8. USER INTERACTIONS & SCHEDULE EDITOR MODAL
      * =========================================================================
      */
     function selectEye(eyeKey) {
@@ -1126,7 +1412,7 @@
     function markDoseAsTaken(doseId) {
       takenDosesMap[doseId] = new Date().toISOString();
       try {
-        localStorage.setItem("cataract_taken_doses_v1", JSON.stringify(takenDosesMap));
+        localStorage.setItem("cataract_taken_doses_v2", JSON.stringify(takenDosesMap));
       } catch (e) {}
       showToast("Marked as Taken! Next medicine updated.");
       updateAllUI();
@@ -1154,7 +1440,7 @@
       }
 
       const utterance = new SpeechSynthesisUtterance(message);
-      utterance.rate = 0.9; // Slightly slower for clarity
+      utterance.rate = 0.9;
       utterance.pitch = 1.0;
       window.speechSynthesis.speak(utterance);
       showToast("🔊 Reading next medicine aloud...");
@@ -1175,12 +1461,19 @@
       const val = document.getElementById("sim-datetime-input").value;
       if (!val) return;
       simulatedDateTime = new Date(val);
+      calendarViewYear = simulatedDateTime.getFullYear();
+      calendarViewMonth = simulatedDateTime.getMonth();
+      calendarSelectedDateKey = toDateKey(simulatedDateTime);
       showToast(`Testing Date/Time: ${formatReadableDate(simulatedDateTime)} ${formatTime12Hour(simulatedDateTime)}`);
       updateAllUI();
     }
 
     function resetToLiveTime() {
       simulatedDateTime = null;
+      const now = getNow();
+      calendarViewYear = now.getFullYear();
+      calendarViewMonth = now.getMonth();
+      calendarSelectedDateKey = toDateKey(now);
       showToast("Switched back to live current time.");
       updateAllUI();
     }
@@ -1195,11 +1488,6 @@
       }, 3200);
     }
 
-    /**
-     * =========================================================================
-     * 8. SCHEDULE EDITOR MODAL (EDIT EXACT SHEET DATES & TIMES FOR 1, 2, 3)
-     * =========================================================================
-     */
     function openScheduleEditor() {
       currentEditorEye = selectedEye || "RIGHT";
       document.getElementById("schedule-editor-modal").classList.remove("hidden");
@@ -1256,15 +1544,22 @@
       };
 
       container.innerHTML = `
-        <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-          <label class="font-black text-lg text-slate-900">Surgery Date for ${currentEditorEye} EYE:</label>
-          <input type="date" id="editor-surgery-date" value="${cfg.surgeryDate}"
-            class="border-2 border-slate-400 rounded-xl px-4 py-2 font-bold text-lg bg-white" />
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+          <div class="bg-amber-50 border-2 border-amber-300 rounded-2xl p-4 flex flex-col gap-2">
+            <label class="font-black text-base text-slate-900">Surgery Date (${currentEditorEye} EYE):</label>
+            <input type="date" id="editor-surgery-date" value="${cfg.surgeryDate}"
+              class="border-2 border-slate-400 rounded-xl px-3 py-2 font-bold text-lg bg-white" />
+          </div>
+          <div class="bg-sky-50 border-2 border-sky-300 rounded-2xl p-4 flex flex-col gap-2">
+            <label class="font-black text-base text-slate-900">3. Neparelief & 4. PH Tear Start Date:</label>
+            <input type="date" id="editor-neparelief-date" value="${cfg.nepareliefStartDate}"
+              class="border-2 border-slate-400 rounded-xl px-3 py-2 font-bold text-lg bg-white" />
+          </div>
         </div>
 
-        ${renderMedSection("med1", "1. Forte (Pred Forte)", "Enter exact sheet times for each post-op week.")}
-        ${renderMedSection("med2", "2. Moxicip", "Antibiotic drop schedule from surgery date.")}
-        ${renderMedSection("med3", "3. Neparelief (4. PH Tear auto-copies this exact schedule)", "Both 3. Neparelief and 4. PH Tear use these exact times with a 5-minute gap.")}
+        ${renderMedSection("med1", "1. Forte (Pred Forte)", "Starts from Surgery Date.")}
+        ${renderMedSection("med2", "2. Moxicip", "Starts from Surgery Date.")}
+        ${renderMedSection("med3", "3. Neparelief / Nepalact (4. PH Tear auto-copies exact dates & times)", "Starts on the Neparelief Start Date above (Right: 26 Dec 2026 | Left: 31 Dec 2026).")}
 
         <div class="bg-indigo-50 border-2 border-indigo-200 rounded-2xl p-4 text-base font-bold text-indigo-950">
           <div>• <strong>5. Dorpath:</strong> Automatically scheduled at <strong>08:00 AM & 08:00 PM</strong> for 15 days from Surgery Date.</div>
@@ -1276,9 +1571,9 @@
     function saveScheduleEdits() {
       const cfg = scheduleConfig[currentEditorEye];
       const newSurgDate = document.getElementById("editor-surgery-date").value;
-      if (newSurgDate) {
-        cfg.surgeryDate = newSurgDate;
-      }
+      const newNepStartDate = document.getElementById("editor-neparelief-date").value;
+      if (newSurgDate) cfg.surgeryDate = newSurgDate;
+      if (newNepStartDate) cfg.nepareliefStartDate = newNepStartDate;
 
       const inputs = document.querySelectorAll(".editor-time-input");
       inputs.forEach(input => {
@@ -1306,8 +1601,8 @@
     function resetScheduleToDefaults() {
       scheduleConfig = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_CONFIG));
       takenDosesMap = {};
-      localStorage.removeItem("cataract_schedule_config_v1");
-      localStorage.removeItem("cataract_taken_doses_v1");
+      localStorage.removeItem("cataract_schedule_config_v2");
+      localStorage.removeItem("cataract_taken_doses_v2");
       renderEditorModalContent();
       showToast("Reset to default prescription schedule.");
       updateAllUI();
@@ -1321,7 +1616,6 @@
     window.addEventListener("DOMContentLoaded", () => {
       updateAllUI();
       setInterval(() => {
-        // Advance simulated clock by 1 second if active so countdown ticks live
         if (simulatedDateTime) {
           simulatedDateTime = new Date(simulatedDateTime.getTime() + 1000);
         }
