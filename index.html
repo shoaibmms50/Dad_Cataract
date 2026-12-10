@@ -450,12 +450,6 @@
             <span class="bg-blue-700 text-white text-xl sm:text-2xl font-black px-5 py-2 rounded-2xl uppercase tracking-wider">
               ▶ NEXT MEDICINE TO TAKE
             </span>
-
-            <!-- Speak Aloud Accessibility Button -->
-            <button onclick="speakNextMedicine()"
-              class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-lg sm:text-xl px-5 py-3 rounded-2xl shadow-md border-2 border-amber-600 transition cursor-pointer flex items-center gap-2">
-              <span>🔊 Read Aloud</span>
-            </button>
           </div>
 
           <!-- Content Area for Next Medicine -->
@@ -619,50 +613,73 @@
 
     /**
      * =========================================================================
-     * 2. DEFAULT POST-CATARACT SURGERY SCHEDULE CONFIGURATION
-     *    - Right Eye Surgery Date: 4 Dec 2026 ("2026-12-04")
-     *      -> 3. Neparelief & 4. PH Tear START ON 26-12-2026 ("2026-12-26")!
-     *    - Left Eye Surgery Date : 9 Dec 2026 ("2026-12-09")
-     *      -> 3. Neparelief & 4. PH Tear START ON 31-12-2026 ("2026-12-31")!
-     *    - Clean on-the-hour timings (no 10:30 AM error).
-     *    - 5. Dorpath: 08:00 and 20:00 for 15 days from surgery date of each eye.
-     *    - 6. Ointment: 23:00 (11:00 PM) in BOTH eyes for 7 days from surgery date.
+     * 2. EXACT POST-CATARACT SURGERY SCHEDULE FROM UPLOADED SHEETS
+     *    - RIGHT EYE Surgery Date: 04-12-2026 ("2026-12-04")
+     *      * 1. Forte:
+     *        - Day 1 (04-12-2026): 11:00, 13:00, 15:00, 17:00, 19:00, 21:00
+     *        - Days 2–8 (05-12 to 11-12): 08:00, 12:00, 16:00, 20:00
+     *        - Days 9–15 (12-12 to 18-12): 08:00, 14:00, 20:00
+     *        - Days 16–22 (19-12 to 25-12): 08:00, 20:00
+     *        - Days 23–31 (26-12 to 03-01): 08:00
+     *      * 2. Moxicip:
+     *        - Days 1–31 (04-12 to 03-01): 08:00, 12:00, 16:00, 20:00
+     *      * 3. Neparelief & 4. PH Tear:
+     *        - Starts 26-12-2026 to 25-01-2027 (31 days): 08:00, 14:00, 20:00
+     *      * 5. Dorpath:
+     *        - Days 1–15 (04-12 to 18-12): 08:00, 20:00
+     *      * 6. Ointment:
+     *        - Days 1–7 (04-12 to 10-12): 23:00 (11:00 PM)
+     *
+     *    - LEFT EYE Surgery Date: 09-12-2026 ("2026-12-09")
+     *      * 1. Forte:
+     *        - Day 1 (09-12-2026): 11:00, 13:00, 15:00, 17:00, 19:00, 21:00
+     *        - Days 2–8 (10-12 to 16-12): 08:00, 12:00, 16:00, 20:00
+     *        - Days 9–15 (17-12 to 23-12): 08:00, 14:00, 20:00
+     *        - Days 16–22 (24-12 to 30-12): 08:00, 20:00
+     *        - Days 23–31 (31-12 to 08-01): 08:00
+     *      * 2. Moxicip:
+     *        - Days 1–31 (09-12 to 08-01): 08:00, 12:00, 16:00, 20:00
+     *      * 3. Neparelief & 4. PH Tear:
+     *        - Starts 31-12-2026 to 30-01-2027 (31 days): 08:00, 14:00, 20:00
+     *      * 5. Dorpath:
+     *        - Days 1–15 (09-12 to 23-12): 08:00, 20:00
+     *      * 6. Ointment:
+     *        - Days 1–7 (09-12 to 15-12): 23:00 (11:00 PM)
      * =========================================================================
      */
-    function createDefaultTaperingForEye(surgeryDateStr, nepareliefStartDateStr) {
+    function createExactSheetConfig(surgeryDateStr, nepareliefStartDateStr) {
       return {
         surgeryDate: surgeryDateStr,
         nepareliefStartDate: nepareliefStartDateStr,
-        // 1. Forte (Clean on-the-hour tapering from Surgery Date, no 10:30 AM)
+        // 1. Forte (Pred Forte Eye Drop)
         med1: [
-          { label: "Week 1 (Days 1–7): 6 Times", startDay: 1, endDay: 7, times: ["08:00", "10:00", "12:00", "14:00", "17:00", "20:00"] },
-          { label: "Week 2 (Days 8–14): 4 Times", startDay: 8, endDay: 14, times: ["08:00", "12:00", "16:00", "20:00"] },
-          { label: "Week 3 (Days 15–21): 3 Times", startDay: 15, endDay: 21, times: ["08:00", "14:00", "20:00"] },
-          { label: "Week 4 (Days 22–28): 2 Times", startDay: 22, endDay: 28, times: ["08:00", "20:00"] },
-          { label: "Week 5 (Days 29–35): 1 Time", startDay: 29, endDay: 35, times: ["08:00"] }
+          { label: "Surgery Day (Day 1): 6 Times", startDay: 1, endDay: 1, times: ["11:00", "13:00", "15:00", "17:00", "19:00", "21:00"] },
+          { label: "Days 2–8 (7 Days): 4 Times", startDay: 2, endDay: 8, times: ["08:00", "12:00", "16:00", "20:00"] },
+          { label: "Days 9–15 (7 Days): 3 Times", startDay: 9, endDay: 15, times: ["08:00", "14:00", "20:00"] },
+          { label: "Days 16–22 (7 Days): 2 Times", startDay: 16, endDay: 22, times: ["08:00", "20:00"] },
+          { label: "Days 23–31 (9 Days): 1 Time", startDay: 23, endDay: 31, times: ["08:00"] }
         ],
-        // 2. Moxicip (4 times a day for 15 days from surgery date)
+        // 2. Moxicip (Vigamox / Moxicip Eye Drop)
         med2: [
-          { label: "Days 1–15: 4 Times Daily", startDay: 1, endDay: 15, times: ["08:00", "12:00", "16:00", "20:00"] }
+          { label: "Days 1–31: 4 Times Daily", startDay: 1, endDay: 31, times: ["08:00", "12:00", "16:00", "20:00"] }
         ],
-        // 3. Neparelief / Nepalact (Starts on nepareliefStartDateStr: 26-12-2026 Right / 31-12-2026 Left)
-        // 4. PH Tear automatically mirrors this exact schedule!
+        // 3. Neparelief / Nepalact (4. PH Tear auto-copies exact dates & timings)
         med3: [
-          { label: "Weeks 1–4 from Neparelief Start (Days 1–28): 3 Times", startDay: 1, endDay: 28, times: ["08:00", "14:00", "20:00"] }
+          { label: "Days 1–31 from Neparelief Start: 3 Times", startDay: 1, endDay: 31, times: ["08:00", "14:00", "20:00"] }
         ]
       };
     }
 
     const DEFAULT_SCHEDULE_CONFIG = {
-      RIGHT: createDefaultTaperingForEye("2026-12-04", "2026-12-26"),
-      LEFT: createDefaultTaperingForEye("2026-12-09", "2026-12-31")
+      RIGHT: createExactSheetConfig("2026-12-04", "2026-12-26"),
+      LEFT: createExactSheetConfig("2026-12-09", "2026-12-31")
     };
 
-    // Load saved user edits from localStorage (v2 key ensures clean migration with fixed Neparelief dates)
+    // Load saved user edits from localStorage (v3 key applies exact uploaded sheet rules)
     let scheduleConfig = loadScheduleConfig();
     let selectedEye = null; // 'LEFT' | 'RIGHT' | null
     let simulatedDateTime = null; // null means use live system clock
-    let takenDosesMap = JSON.parse(localStorage.getItem("cataract_taken_doses_v2") || "{}");
+    let takenDosesMap = JSON.parse(localStorage.getItem("cataract_taken_doses_v3") || "{}");
     let currentEditorEye = "RIGHT";
 
     // Calendar state on Home Page
@@ -673,7 +690,7 @@
 
     function loadScheduleConfig() {
       try {
-        const saved = localStorage.getItem("cataract_schedule_config_v2");
+        const saved = localStorage.getItem("cataract_schedule_config_v3");
         if (saved) {
           return JSON.parse(saved);
         }
@@ -685,7 +702,7 @@
 
     function saveScheduleConfigToStorage() {
       try {
-        localStorage.setItem("cataract_schedule_config_v2", JSON.stringify(scheduleConfig));
+        localStorage.setItem("cataract_schedule_config_v3", JSON.stringify(scheduleConfig));
       } catch (e) {
         console.warn("Could not save schedule config:", e);
       }
@@ -1179,110 +1196,8 @@
       const { recentDose, nextDose } = findNextAndRecentDoses(eyeKey, now);
 
       // -----------------------------------------------------------------------
-      // HERO CARD: IMMEDIATE NEXT MEDICINE (PULSATING & EXTRA LARGE)
-      // -----------------------------------------------------------------------
-      const nextCard = document.getElementById("next-medicine-card");
-      const nextContainer = document.getElementById("next-medicine-content");
-
-      if (nextDose) {
-        const diffMs = nextDose.scheduledDateTime.getTime() - now.getTime();
-        const isDueNow = diffMs <= 60 * 1000;
-
-        if (isDueNow) {
-          nextCard.classList.add("due-now-card", "bg-amber-50");
-          nextCard.classList.remove("bg-white");
-        } else {
-          nextCard.classList.remove("due-now-card", "bg-amber-50");
-          nextCard.classList.add("bg-white");
-        }
-
-        const isToday = toDateKey(nextDose.scheduledDateTime) === toDateKey(now);
-        const dayText = isToday ? "TODAY" : formatReadableDate(nextDose.scheduledDateTime);
-
-        const gapNoteHTML = nextDose.staggerOffsetMins > 0
-          ? `<div class="mt-2 inline-block bg-amber-200 text-amber-950 border border-amber-500 font-extrabold text-base sm:text-lg px-3.5 py-1 rounded-xl">
-               ⏱️ +${nextDose.staggerOffsetMins} min gap after previous drop
-             </div>`
-          : "";
-
-        nextContainer.innerHTML = `
-          ${renderMedicineImageHTML(nextDose.med, "w-48 h-60 sm:w-60 sm:h-72", false)}
-
-          <div class="flex-1 text-center sm:text-left space-y-3 w-full">
-            <div class="text-3xl sm:text-5xl font-black text-slate-950 leading-tight">
-              ${nextDose.med.name}
-            </div>
-
-            <!-- HUGE DATE & TIME BOX -->
-            <div class="bg-slate-900 text-white rounded-2xl p-4 sm:p-5 border-2 border-amber-400 shadow-inner">
-              <div class="text-base sm:text-lg font-extrabold text-cyan-300 uppercase tracking-wider">
-                ${dayText}
-              </div>
-              <div class="text-4xl sm:text-6xl font-black text-amber-300 tracking-wide mt-1">
-                ${formatTime12Hour(nextDose.scheduledDateTime)}
-              </div>
-            </div>
-
-            <!-- COUNTDOWN TIME LEFT & MARK TAKEN -->
-            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
-              <div class="px-4 py-2.5 rounded-2xl font-black text-2xl sm:text-3xl ${isDueNow ? 'bg-red-600 text-white' : 'bg-emerald-100 text-emerald-950 border-2 border-emerald-500'}">
-                ⏳ ${formatCountdown(diffMs)}
-              </div>
-
-              <button onclick="markDoseAsTaken('${nextDose.id}')"
-                class="bg-emerald-600 hover:bg-emerald-500 active:scale-95 text-white font-black text-xl sm:text-2xl px-6 py-3.5 rounded-2xl shadow-lg border-2 border-emerald-800 transition cursor-pointer">
-                ✓ Mark Taken
-              </button>
-            </div>
-
-            ${gapNoteHTML}
-          </div>
-        `;
-      } else {
-        nextCard.classList.remove("due-now-card", "bg-amber-50", "next-hero-pulse");
-        nextContainer.innerHTML = `
-          <div class="py-10 text-center w-full">
-            <div class="text-4xl sm:text-5xl font-black text-emerald-700 mb-3">
-              🎉 All Drops Completed!
-            </div>
-          </div>
-        `;
-      }
-
-      // -----------------------------------------------------------------------
-      // SMALLER SECONDARY CARD: PREVIOUS / EXPIRED MEDICINE (GREYED OUT)
-      // -----------------------------------------------------------------------
-      const recentContainer = document.getElementById("recent-medicine-content");
-      if (recentDose) {
-        const isSameDay = toDateKey(recentDose.scheduledDateTime) === toDateKey(now);
-        const recentDateLabel = isSameDay ? "Today" : formatShortDate(recentDose.scheduledDateTime);
-
-        recentContainer.innerHTML = `
-          <div class="flex items-center gap-3.5">
-            ${renderMedicineImageHTML(recentDose.med, "w-16 h-20", true)}
-            <div class="space-y-1">
-              <div class="text-lg sm:text-xl font-black text-slate-700 leading-snug">
-                ${recentDose.med.shortName}
-              </div>
-              <div class="text-base font-bold text-slate-600">
-                ${recentDateLabel} at ${formatTime12Hour(recentDose.scheduledDateTime)}
-              </div>
-              <div class="inline-block text-xs font-bold px-2 py-0.5 rounded bg-slate-300 text-slate-700">
-                ${recentDose.isTaken ? '✓ Taken' : 'Time Passed'}
-              </div>
-            </div>
-          </div>
-        `;
-      } else {
-        recentContainer.innerHTML = `
-          <p class="text-base font-bold text-slate-500 py-3 text-center">
-            No earlier drops today.
-          </p>
-        `;
-      }
-
-      // -----------------------------------------------------------------------
-      // TODAY'S FULL SCHEDULE TIMELINE (EXPIRED GREYED OUT, NEXT PULSATING)
+      // TODAY'S FULL SCHEDULE TIMELINE
+      // Order: 1. NEXT UP first -> 2. UPCOMING -> (Large Gap) -> 3. COMPLETED
       // -----------------------------------------------------------------------
       document.getElementById("timeline-heading").textContent = `${eyeKey} EYE — Today's Schedule`;
       document.getElementById("timeline-date-badge").textContent = formatReadableDate(now);
@@ -1297,66 +1212,61 @@
           </div>
         `;
       } else {
-        timelineList.innerHTML = todayDoses.map(dose => {
+        const graceCutoffMs = now.getTime() - (5 * 60 * 1000);
+        const nextUpList = [];
+        const upcomingList = [];
+        const completedList = [];
+
+        todayDoses.forEach(dose => {
           const isNext = nextDose && nextDose.id === dose.id;
-          const isExpired = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < now.getTime() - 5 * 60 * 1000);
+          const isCompleted = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < graceCutoffMs);
 
           if (isNext) {
-            return `
-              <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-5 w-full sm:w-auto">
-                  ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
-                  <div>
-                    <span class="inline-block bg-blue-700 text-white font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
-                      ▶ IMMEDIATE NEXT DROP
-                    </span>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-3xl sm:text-4xl font-black text-slate-950">
-                        ${formatTime12Hour(dose.scheduledDateTime)}
-                      </span>
-                      ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
-                      ${dose.med.name}
-                    </div>
-                  </div>
-                </div>
-
-                <div class="flex items-center gap-3 self-end sm:self-center">
-                  <button onclick="markDoseAsTaken('${dose.id}')"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
-                    ✓ Mark Taken
-                  </button>
-                </div>
-              </div>
-            `;
+            nextUpList.push(dose);
+          } else if (isCompleted) {
+            completedList.push(dose);
+          } else {
+            upcomingList.push(dose);
           }
+        });
 
-          if (isExpired) {
-            return `
-              <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                <div class="flex items-center gap-3.5 w-full sm:w-auto">
-                  ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
-                  <div>
-                    <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
-                      ${formatTime12Hour(dose.scheduledDateTime)}
-                    </div>
-                    <div class="text-base sm:text-lg font-bold text-slate-600">
-                      ${dose.med.name}
-                    </div>
-                  </div>
-                </div>
+        let timelineHTML = "";
 
-                <div class="self-end sm:self-center">
-                  <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
-                    ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
+        // 1. IMMEDIATE NEXT UP MEDICINE FIRST
+        if (nextUpList.length > 0) {
+          timelineHTML += nextUpList.map(dose => `
+            <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
+              <div class="flex items-center gap-5 w-full sm:w-auto">
+                ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
+                <div>
+                  <span class="inline-block bg-blue-700 text-white font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
+                    ▶ NEXT UP
                   </span>
+                  <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-3xl sm:text-4xl font-black text-slate-950">
+                      ${formatTime12Hour(dose.scheduledDateTime)}
+                    </span>
+                    ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
+                  </div>
+                  <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
+                    ${dose.med.name}
+                  </div>
                 </div>
               </div>
-            `;
-          }
 
-          return `
+              <div class="flex items-center gap-3 self-end sm:self-center">
+                <button onclick="markDoseAsTaken('${dose.id}')"
+                  class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
+                  ✓ Mark Taken
+                </button>
+              </div>
+            </div>
+          `).join("");
+        }
+
+        // 2. REMAINING UPCOMING MEDICINES
+        if (upcomingList.length > 0) {
+          timelineHTML += upcomingList.map(dose => `
             <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
               <div class="flex items-center gap-4 w-full sm:w-auto">
                 ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
@@ -1379,8 +1289,42 @@
                 </span>
               </div>
             </div>
+          `).join("");
+        }
+
+        // 3. LARGE VISUAL GAP & COMPLETED MEDICINES AT THE VERY END
+        if (completedList.length > 0) {
+          timelineHTML += `
+            <div class="mt-12 pt-8 border-t-4 border-dashed border-slate-300 space-y-3">
+              <div class="text-sm sm:text-base font-black uppercase tracking-wider text-slate-500 px-1">
+                Completed / Time Passed Earlier Today
+              </div>
+              ${completedList.map(dose => `
+                <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
+                  <div class="flex items-center gap-3.5 w-full sm:w-auto">
+                    ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
+                    <div>
+                      <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
+                        ${formatTime12Hour(dose.scheduledDateTime)}
+                      </div>
+                      <div class="text-base sm:text-lg font-bold text-slate-600">
+                        ${dose.med.name}
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="self-end sm:self-center">
+                    <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
+                      ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
+                    </span>
+                  </div>
+                </div>
+              `).join("")}
+            </div>
           `;
-        }).join("");
+        }
+
+        timelineList.innerHTML = timelineHTML;
       }
     }
 
@@ -1412,38 +1356,10 @@
     function markDoseAsTaken(doseId) {
       takenDosesMap[doseId] = new Date().toISOString();
       try {
-        localStorage.setItem("cataract_taken_doses_v2", JSON.stringify(takenDosesMap));
+        localStorage.setItem("cataract_taken_doses_v3", JSON.stringify(takenDosesMap));
       } catch (e) {}
       showToast("Marked as Taken! Next medicine updated.");
       updateAllUI();
-    }
-
-    function speakNextMedicine() {
-      if (!selectedEye) return;
-      const now = getNow();
-      const { nextDose } = findNextAndRecentDoses(selectedEye, now);
-
-      if (!("speechSynthesis" in window)) {
-        showToast("Voice readout is not supported in this browser.");
-        return;
-      }
-
-      window.speechSynthesis.cancel();
-      let message = "";
-      if (nextDose) {
-        const timeStr = formatTime12Hour(nextDose.scheduledDateTime);
-        const diffMs = nextDose.scheduledDateTime.getTime() - now.getTime();
-        const countdownText = formatCountdown(diffMs);
-        message = `For ${selectedEye} eye, your next medicine is ${nextDose.med.name}, scheduled at ${timeStr}. ${countdownText}.`;
-      } else {
-        message = `All scheduled drops for ${selectedEye} eye are completed.`;
-      }
-
-      const utterance = new SpeechSynthesisUtterance(message);
-      utterance.rate = 0.9;
-      utterance.pitch = 1.0;
-      window.speechSynthesis.speak(utterance);
-      showToast("🔊 Reading next medicine aloud...");
     }
 
     function toggleSimPanel() {
@@ -1601,8 +1517,8 @@
     function resetScheduleToDefaults() {
       scheduleConfig = JSON.parse(JSON.stringify(DEFAULT_SCHEDULE_CONFIG));
       takenDosesMap = {};
-      localStorage.removeItem("cataract_schedule_config_v2");
-      localStorage.removeItem("cataract_taken_doses_v2");
+      localStorage.removeItem("cataract_schedule_config_v3");
+      localStorage.removeItem("cataract_taken_doses_v3");
       renderEditorModalContent();
       showToast("Reset to default prescription schedule.");
       updateAllUI();
