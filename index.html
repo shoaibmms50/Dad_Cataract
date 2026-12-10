@@ -192,7 +192,7 @@
             Cataract Eye Drops Guide
           </h1>
           <p class="text-sm sm:text-base text-slate-300 font-medium">
-            5-Minute Gap Between Same-Time Drops
+            Same-Time Drops Grouped Together as a Pinned Bunch
           </p>
         </div>
       </div>
@@ -232,50 +232,72 @@
 
         <!-- LEFT EYE MASSIVE BUTTON -->
         <button onclick="selectEye('LEFT')"
-          class="eye-choice-btn group relative bg-gradient-to-br from-blue-800 via-blue-900 to-slate-900 hover:from-blue-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-blue-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[280px] sm:min-h-[320px]">
-          <div class="bg-blue-500/30 border-2 border-blue-300/60 rounded-full p-4 mb-3 group-hover:scale-110 transition-transform">
+          class="eye-choice-btn group relative bg-gradient-to-br from-blue-800 via-blue-900 to-slate-900 hover:from-blue-700 hover:to-slate-800 text-white rounded-3xl p-7 sm:p-9 shadow-2xl border-4 border-blue-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[340px]">
+          <div class="w-full flex items-center justify-between gap-2 mb-2">
+            <span class="bg-amber-400 text-slate-950 font-black text-sm sm:text-base px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
+              👆 TAP HERE — LEFT EYE
+            </span>
+            <span class="bg-blue-950/90 border border-blue-300/50 text-cyan-200 text-sm sm:text-base font-bold px-3.5 py-1 rounded-xl">
+              Surgery: 9 Dec 2026
+            </span>
+          </div>
+
+          <div class="bg-blue-500/30 border-2 border-blue-300/60 rounded-full p-3.5 my-2 group-hover:scale-110 transition-transform">
             <!-- Left Eye Illustration -->
-            <svg class="w-16 h-16 sm:w-20 sm:h-20 text-cyan-300" viewBox="0 0 100 100" fill="none">
+            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-cyan-300" viewBox="0 0 100 100" fill="none">
               <path d="M8 50C25 22 75 22 92 50C75 78 25 78 8 50Z" stroke="currentColor" stroke-width="6" fill="#0f172a"/>
               <circle cx="50" cy="50" r="19" fill="#38bdf8"/>
               <circle cx="50" cy="50" r="9" fill="#020617"/>
               <circle cx="56" cy="44" r="4" fill="#ffffff"/>
             </svg>
           </div>
+
           <div>
-            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-2">
-              LEFT EYE
+            <div class="text-4xl sm:text-5xl font-black tracking-wider text-white mb-2">
+              TAP LEFT EYE
             </div>
-            <div class="inline-block bg-blue-950/90 border border-blue-300/50 text-cyan-200 text-lg sm:text-xl font-bold px-4 py-1.5 rounded-2xl">
-              Surgery: 9 Dec 2026
-            </div>
+            <p class="text-base sm:text-lg text-blue-100 font-semibold leading-snug max-w-md mx-auto">
+              Tap to open today's next due drops, exact medicine box photos, countdown timer, and full schedule.
+            </p>
           </div>
-          <div id="home-left-preview" class="mt-4 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2.5 rounded-xl w-full">
+
+          <div id="home-left-preview" class="mt-4 text-base sm:text-lg font-bold text-amber-300 bg-slate-950/75 border border-blue-400/40 px-4 py-2.5 rounded-xl w-full">
             Loading next drop...
           </div>
         </button>
 
         <!-- RIGHT EYE MASSIVE BUTTON -->
         <button onclick="selectEye('RIGHT')"
-          class="eye-choice-btn group relative bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 hover:from-emerald-700 hover:to-slate-800 text-white rounded-3xl p-8 sm:p-10 shadow-2xl border-4 border-emerald-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[280px] sm:min-h-[320px]">
-          <div class="bg-emerald-500/30 border-2 border-emerald-300/60 rounded-full p-4 mb-3 group-hover:scale-110 transition-transform">
+          class="eye-choice-btn group relative bg-gradient-to-br from-emerald-800 via-teal-900 to-slate-900 hover:from-emerald-700 hover:to-slate-800 text-white rounded-3xl p-7 sm:p-9 shadow-2xl border-4 border-emerald-400 flex flex-col items-center justify-between text-center cursor-pointer min-h-[340px]">
+          <div class="w-full flex items-center justify-between gap-2 mb-2">
+            <span class="bg-amber-400 text-slate-950 font-black text-sm sm:text-base px-4 py-1.5 rounded-full uppercase tracking-wider shadow">
+              👆 TAP HERE — RIGHT EYE
+            </span>
+            <span class="bg-emerald-950/90 border border-emerald-300/50 text-emerald-200 text-sm sm:text-base font-bold px-3.5 py-1 rounded-xl">
+              Surgery: 4 Dec 2026
+            </span>
+          </div>
+
+          <div class="bg-emerald-500/30 border-2 border-emerald-300/60 rounded-full p-3.5 my-2 group-hover:scale-110 transition-transform">
             <!-- Right Eye Illustration -->
-            <svg class="w-16 h-16 sm:w-20 sm:h-20 text-emerald-300" viewBox="0 0 100 100" fill="none">
+            <svg class="w-14 h-14 sm:w-16 sm:h-16 text-emerald-300" viewBox="0 0 100 100" fill="none">
               <path d="M8 50C25 22 75 22 92 50C75 78 25 78 8 50Z" stroke="currentColor" stroke-width="6" fill="#0f172a"/>
               <circle cx="50" cy="50" r="19" fill="#34d399"/>
               <circle cx="50" cy="50" r="9" fill="#020617"/>
               <circle cx="56" cy="44" r="4" fill="#ffffff"/>
             </svg>
           </div>
+
           <div>
-            <div class="text-4xl sm:text-6xl font-black tracking-wider text-white mb-2">
-              RIGHT EYE
+            <div class="text-4xl sm:text-5xl font-black tracking-wider text-white mb-2">
+              TAP RIGHT EYE
             </div>
-            <div class="inline-block bg-emerald-950/90 border border-emerald-300/50 text-emerald-200 text-lg sm:text-xl font-bold px-4 py-1.5 rounded-2xl">
-              Surgery: 4 Dec 2026
-            </div>
+            <p class="text-base sm:text-lg text-emerald-100 font-semibold leading-snug max-w-md mx-auto">
+              Tap to open today's next due drops, exact medicine box photos, countdown timer, and full schedule.
+            </p>
           </div>
-          <div id="home-right-preview" class="mt-4 text-base sm:text-xl font-bold text-amber-300 bg-slate-950/60 px-4 py-2.5 rounded-xl w-full">
+
+          <div id="home-right-preview" class="mt-4 text-base sm:text-lg font-bold text-amber-300 bg-slate-950/75 border border-emerald-400/40 px-4 py-2.5 rounded-xl w-full">
             Loading next drop...
           </div>
         </button>
@@ -289,10 +311,10 @@
         <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b-2 border-slate-200">
           <div>
             <h3 class="text-2xl sm:text-3xl font-black text-slate-900">
-              📅 Check Schedule by Date
+              📅 Full Treatment Calendar (Check Any Date)
             </h3>
-            <p class="text-base sm:text-lg text-slate-600 font-semibold">
-              Tap any date on the calendar to view all drops for that day.
+            <p class="text-base sm:text-lg text-slate-700 font-bold mt-1">
+              Tap any date on the calendar below to see all eye drops and ointment scheduled for that specific day.
             </p>
           </div>
 
@@ -300,12 +322,35 @@
           <div class="flex rounded-2xl bg-slate-200 p-1.5 gap-2 self-start md:self-center">
             <button id="cal-eye-btn-RIGHT" onclick="setCalendarEye('RIGHT')"
               class="px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer bg-emerald-800 text-white shadow">
-              RIGHT EYE
+              TAP RIGHT EYE
             </button>
             <button id="cal-eye-btn-LEFT" onclick="setCalendarEye('LEFT')"
               class="px-5 py-2.5 rounded-xl font-black text-lg sm:text-xl transition cursor-pointer text-slate-800 hover:bg-white">
-              LEFT EYE
+              TAP LEFT EYE
             </button>
+          </div>
+        </div>
+
+        <!-- CRYSTAL-CLEAR EXPLANATION BOX & LEGEND FOR YELLOW DOTS -->
+        <div class="mt-5 bg-amber-50 border-2 border-amber-400 rounded-2xl p-4 sm:p-5 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="text-lg sm:text-xl font-black text-slate-900 flex items-center gap-2">
+              <span class="inline-flex items-center justify-center bg-slate-900 text-amber-400 px-2.5 py-0.5 rounded-lg text-base tracking-widest">•••</span>
+              <span>What do the Yellow Dots on Calendar Days mean?</span>
+            </div>
+            <p class="text-base sm:text-lg text-slate-800 font-semibold leading-snug">
+              <strong class="text-amber-800">Yellow Dots (•)</strong> = Eye drops or ointment are scheduled on this day <span class="underline">(more dots = more dose times that day)</span>.
+              <br class="hidden sm:inline" />
+              <strong class="text-slate-700">No Dot</strong> = Treatment course completed (or before surgery date) for this eye.
+            </p>
+          </div>
+          <div class="flex flex-wrap gap-2 text-sm sm:text-base font-extrabold shrink-0">
+            <span class="bg-white border-2 border-amber-400 text-slate-900 px-3 py-1.5 rounded-xl flex items-center gap-1.5">
+              <span class="text-amber-500 text-xl leading-none">••••</span> Active Drop Day
+            </span>
+            <span class="bg-slate-100 border-2 border-slate-300 text-slate-600 px-3 py-1.5 rounded-xl">
+              No Dot = Finished
+            </span>
           </div>
         </div>
 
@@ -314,14 +359,16 @@
           <div class="lg:col-span-5 bg-slate-50 rounded-2xl p-4 sm:p-5 border-2 border-slate-300">
             <div class="flex items-center justify-between mb-4">
               <button onclick="changeCalendarMonth(-1)"
-                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer">
+                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer"
+                title="Previous Month">
                 ◀
               </button>
               <div id="calendar-month-label" class="text-xl sm:text-2xl font-black text-slate-900">
                 December 2026
               </div>
               <button onclick="changeCalendarMonth(1)"
-                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer">
+                class="bg-slate-800 hover:bg-slate-700 text-white font-black text-xl px-4 py-2 rounded-xl cursor-pointer"
+                title="Next Month">
                 ▶
               </button>
             </div>
@@ -342,18 +389,18 @@
               <!-- Populated dynamically -->
             </div>
 
-            <div class="mt-4 flex items-center justify-between">
+            <div class="mt-4 flex flex-wrap items-center justify-between gap-2">
               <button onclick="jumpCalendarToToday()"
-                class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-4 py-2 rounded-xl cursor-pointer">
-                Jump to Today
+                class="bg-amber-400 hover:bg-amber-300 text-slate-950 font-black text-base px-4 py-2 rounded-xl cursor-pointer shadow-sm">
+                Tap for Today
               </button>
-              <span class="text-xs sm:text-sm font-bold text-slate-600">
-                ● = Active Drops
+              <span class="text-xs sm:text-sm font-extrabold text-amber-800">
+                Yellow Dots = Scheduled Dose Times
               </span>
             </div>
           </div>
 
-          <!-- Right Side (7 cols): Entire Day's Schedule for Selected Date & Eye -->
+          <!-- Right Side (7 cols): Entire Day's Pinned Schedule for Selected Date & Eye -->
           <div class="lg:col-span-7 space-y-4">
             <div class="flex flex-wrap items-center justify-between gap-2 bg-slate-900 text-white px-5 py-3.5 rounded-2xl">
               <div id="calendar-selected-title" class="text-xl sm:text-2xl font-black text-amber-300">
@@ -364,7 +411,7 @@
               </span>
             </div>
 
-            <div id="calendar-day-schedule-list" class="space-y-3 max-h-[540px] overflow-y-auto pr-1">
+            <div id="calendar-day-schedule-list" class="space-y-4 max-h-[580px] overflow-y-auto pr-1">
               <!-- Populated dynamically -->
             </div>
           </div>
@@ -458,8 +505,8 @@
             </span>
           </div>
 
-          <!-- Content Area for Next Medicine -->
-          <div id="next-medicine-content" class="flex flex-col sm:flex-row items-center gap-6 sm:gap-8">
+          <!-- Content Area for Next Medicine Bunch -->
+          <div id="next-medicine-content" class="w-full">
             <!-- Populated dynamically by JavaScript -->
           </div>
         </div>
@@ -824,12 +871,8 @@
     /**
      * =========================================================================
      * 4. CORE SCHEDULE GENERATOR FOR A GIVEN EYE & CALENDAR DATE
-     *    - 1. Forte & 2. Moxicip: Relative to surgeryDate
-     *    - 3. Neparelief & 4. PH Tear: Relative to nepareliefStartDate
-     *      (26 Dec 2026 for Right Eye; 31 Dec 2026 for Left Eye) -> ZERO entries before!
-     *    - 5. Dorpath: 08:00 & 20:00 for 15 days from surgeryDate
-     *    - 6. Ointment: 23:00 (11:00 PM) for 7 days from surgeryDate
-     *    - SAME-TIME TIE-BREAKING: Order by number (1 -> 6) with +5 min gap!
+     *    - NO +5 MINUTE STAGGER: All medicines keep their exact base time!
+     *    - Same-time medicines are grouped together as a PINNED BUNCH.
      * =========================================================================
      */
     function getScheduledDosesForDate(eyeKey, dateObj) {
@@ -878,7 +921,7 @@
         rawEntries.push({ medNum: 6, baseTimeStr: "23:00" });
       }
 
-      // Group entries by baseTimeStr to apply the 5-minute stagger rule
+      // Group entries by exact baseTimeStr (no +5 min offset!)
       const slotGroups = {};
       for (const item of rawEntries) {
         if (!slotGroups[item.baseTimeStr]) {
@@ -896,13 +939,12 @@
         const [baseHr, baseMin] = baseTimeStr.split(":").map(Number);
 
         group.forEach((entry, indexInSlot) => {
-          const staggerMinutes = indexInSlot * 5;
           const scheduledDateTime = new Date(
             dateObj.getFullYear(),
             dateObj.getMonth(),
             dateObj.getDate(),
             baseHr,
-            baseMin + staggerMinutes,
+            baseMin,
             0,
             0
           );
@@ -911,10 +953,10 @@
 
           finalDoses.push({
             id: doseId,
+            bunchKey: `${eyeKey}_${dateKey}_${baseTimeStr}`,
             eye: eyeKey,
             med: MEDICINES[entry.medNum],
             baseTimeStr,
-            staggerOffsetMins: staggerMinutes,
             groupSize: group.length,
             orderInGroup: indexInSlot + 1,
             scheduledDateTime,
@@ -931,28 +973,58 @@
       return finalDoses;
     }
 
-    function findNextAndRecentDoses(eyeKey, now) {
+    /**
+     * Groups flat doses into chronological Pinned Bunches by exact time slot
+     */
+    function groupDosesIntoBunches(doses) {
+      const bunches = [];
+      const map = new Map();
+
+      for (const dose of doses) {
+        if (!map.has(dose.bunchKey)) {
+          const bunch = {
+            bunchKey: dose.bunchKey,
+            eye: dose.eye,
+            baseTimeStr: dose.baseTimeStr,
+            scheduledDateTime: dose.scheduledDateTime,
+            doses: []
+          };
+          map.set(dose.bunchKey, bunch);
+          bunches.push(bunch);
+        }
+        map.get(dose.bunchKey).doses.push(dose);
+      }
+
+      for (const b of bunches) {
+        b.doses.sort((a, b) => a.med.number - b.med.number);
+        b.isAllTaken = b.doses.every(d => d.isTaken);
+      }
+
+      return bunches;
+    }
+
+    function findNextAndRecentBunches(eyeKey, now) {
       const windowDoses = [];
       for (let offset = -2; offset <= 10; offset++) {
         const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + offset);
-        const dayDoses = getScheduledDosesForDate(eyeKey, d);
-        windowDoses.push(...dayDoses);
+        windowDoses.push(...getScheduledDosesForDate(eyeKey, d));
       }
 
-      let recentDose = null;
-      let nextDose = null;
-      const graceThresholdMs = now.getTime() - (5 * 60 * 1000);
+      const windowBunches = groupDosesIntoBunches(windowDoses);
+      let recentBunch = null;
+      let nextBunch = null;
+      const graceThresholdMs = now.getTime() - (10 * 60 * 1000);
 
-      for (const dose of windowDoses) {
-        const t = dose.scheduledDateTime.getTime();
-        if (dose.isTaken || t < graceThresholdMs) {
-          recentDose = dose;
-        } else if (!nextDose && t >= graceThresholdMs) {
-          nextDose = dose;
+      for (const bunch of windowBunches) {
+        const t = bunch.scheduledDateTime.getTime();
+        if (bunch.isAllTaken || t < graceThresholdMs) {
+          recentBunch = bunch;
+        } else if (!nextBunch && t >= graceThresholdMs) {
+          nextBunch = bunch;
         }
       }
 
-      return { recentDose, nextDose };
+      return { recentBunch, nextBunch };
     }
 
     /**
@@ -1020,9 +1092,11 @@
     function updateHomeCardPreview(eyeKey, elementId, now) {
       const el = document.getElementById(elementId);
       if (!el) return;
-      const { nextDose } = findNextAndRecentDoses(eyeKey, now);
-      if (nextDose) {
-        el.innerHTML = `Next: <span class="text-white underline">${nextDose.med.shortName}</span> at <span class="text-white">${formatTime12Hour(nextDose.scheduledDateTime)}</span>`;
+      const { nextBunch } = findNextAndRecentBunches(eyeKey, now);
+      if (nextBunch) {
+        const names = nextBunch.doses.map(d => d.med.shortName).join(" + ");
+        const bunchLabel = nextBunch.doses.length > 1 ? `📌 Bunch (${nextBunch.doses.length}): ` : "Next: ";
+        el.innerHTML = `${bunchLabel}<span class="text-white underline">${names}</span> at <span class="text-white">${formatTime12Hour(nextBunch.scheduledDateTime)}</span>`;
       } else {
         el.textContent = "No upcoming drops";
       }
@@ -1088,11 +1162,13 @@
       for (let day = 1; day <= daysInMonth; day++) {
         const cellDate = new Date(calendarViewYear, calendarViewMonth, day);
         const cellKey = toDateKey(cellDate);
-        const hasDoses = getScheduledDosesForDate(calendarSelectedEye, cellDate).length > 0;
+        const dayDoses = getScheduledDosesForDate(calendarSelectedEye, cellDate);
+        const dayBunches = groupDosesIntoBunches(dayDoses);
+        const bunchCount = dayBunches.length;
         const isSelected = cellKey === calendarSelectedDateKey;
         const isToday = cellKey === todayKey;
 
-        let btnClass = "bg-white hover:bg-blue-50 text-slate-900 border-2 border-slate-200";
+        let btnClass = "bg-white hover:bg-amber-50 text-slate-900 border-2 border-slate-200";
         if (isSelected) {
           btnClass = calendarSelectedEye === "RIGHT"
             ? "bg-emerald-800 text-white border-4 border-amber-400 shadow-lg scale-105"
@@ -1101,18 +1177,24 @@
           btnClass = "bg-amber-100 text-slate-950 border-2 border-amber-500 font-black";
         }
 
+        // Render yellow dots proportional to scheduled dose times (1 to 6 dots)
+        const dotsString = bunchCount > 0 ? "•".repeat(Math.min(bunchCount, 6)) : "";
+
         cellsHTML += `
           <button onclick="selectCalendarDate('${cellKey}')"
-            class="h-12 sm:h-14 rounded-xl flex flex-col items-center justify-center font-extrabold text-base sm:text-lg transition cursor-pointer ${btnClass}">
+            title="${bunchCount > 0 ? `${bunchCount} dose time(s) scheduled` : 'No drops scheduled'}"
+            class="h-14 sm:h-16 rounded-xl flex flex-col items-center justify-center font-extrabold text-base sm:text-lg transition cursor-pointer ${btnClass}">
             <span>${day}</span>
-            ${hasDoses ? `<span class="text-[10px] leading-none ${isSelected ? 'text-amber-300' : 'text-emerald-600'}">●</span>` : `<span class="text-[10px] leading-none opacity-0">●</span>`}
+            ${bunchCount > 0
+              ? `<span class="text-sm sm:text-base leading-none tracking-tighter ${isSelected ? 'text-amber-300' : 'text-amber-500'}">${dotsString}</span>`
+              : `<span class="text-sm leading-none opacity-0">•</span>`}
           </button>
         `;
       }
 
       grid.innerHTML = cellsHTML;
 
-      // Render Selected Date's Full Schedule
+      // Render Selected Date's Full Schedule (Grouped into Pinned Bunches)
       const selectedDateObj = parseLocalDate(calendarSelectedDateKey);
       const eyeCfg = scheduleConfig[calendarSelectedEye];
       const postOpDay = getRelativeDayNumber(eyeCfg.surgeryDate, selectedDateObj);
@@ -1128,36 +1210,51 @@
       }
 
       const dayDoses = getScheduledDosesForDate(calendarSelectedEye, selectedDateObj);
-      const { nextDose } = findNextAndRecentDoses(calendarSelectedEye, now);
+      const dayBunches = groupDosesIntoBunches(dayDoses);
+      const { nextBunch } = findNextAndRecentBunches(calendarSelectedEye, now);
       const listEl = document.getElementById("calendar-day-schedule-list");
 
-      if (dayDoses.length === 0) {
+      if (dayBunches.length === 0) {
         listEl.innerHTML = `
           <div class="p-8 text-center bg-slate-100 rounded-2xl text-xl font-bold text-slate-600">
             No drops scheduled for ${calendarSelectedEye} EYE on this date.
           </div>
         `;
       } else {
-        listEl.innerHTML = dayDoses.map(dose => {
-          const isNext = nextDose && nextDose.id === dose.id;
-          const isExpired = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < now.getTime() - 5 * 60 * 1000);
+        listEl.innerHTML = dayBunches.map(bunch => {
+          const isNext = nextBunch && nextBunch.bunchKey === bunch.bunchKey;
+          const isExpired = !isNext && (bunch.isAllTaken || bunch.scheduledDateTime.getTime() < now.getTime() - 10 * 60 * 1000);
+          const count = bunch.doses.length;
+          const isBunch = count > 1;
 
           if (isNext) {
             return `
-              <div class="next-row-pulse bg-amber-50 border-4 border-blue-700 rounded-2xl p-4 sm:p-5 flex items-center justify-between gap-4">
-                <div class="flex items-center gap-4">
-                  ${renderMedicineImageHTML(dose.med, "w-20 h-24 sm:w-24 sm:h-28", false)}
-                  <div>
-                    <span class="inline-block bg-blue-700 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-lg uppercase mb-1">
-                      ▶ IMMEDIATE NEXT MEDICINE
+              <div class="next-row-pulse bg-yellow-50 border-4 border-yellow-500 rounded-2xl p-4 sm:p-5 space-y-3">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b-2 border-yellow-300">
+                  <div class="flex items-center gap-2">
+                    <span class="bg-yellow-400 text-slate-950 border border-yellow-600 text-xs sm:text-sm font-black px-3 py-1 rounded-lg uppercase">
+                      ▶ IMMEDIATE NEXT ${isBunch ? `PINNED BUNCH (${count} DROPS)` : "MEDICINE"}
                     </span>
-                    <div class="text-2xl sm:text-3xl font-black text-slate-950">
-                      ${formatTime12Hour(dose.scheduledDateTime)}
-                    </div>
-                    <div class="text-xl sm:text-2xl font-black text-blue-900">
-                      ${dose.med.name}
-                    </div>
                   </div>
+                  <span class="text-2xl sm:text-3xl font-black text-slate-950">
+                    ${formatTime12Hour(bunch.scheduledDateTime)}
+                  </span>
+                </div>
+                ${isBunch ? `
+                  <div class="text-sm sm:text-base font-extrabold text-amber-900 bg-amber-200/70 px-3 py-1.5 rounded-xl">
+                    📌 Pinned together at ${formatTime12Hour(bunch.scheduledDateTime)} (Take together with 5–10 min gap between drops)
+                  </div>
+                ` : ""}
+                <div class="grid grid-cols-1 ${isBunch ? 'sm:grid-cols-2' : ''} gap-3">
+                  ${bunch.doses.map(dose => `
+                    <div class="bg-white border-2 border-yellow-400 rounded-xl p-3 flex items-center gap-3">
+                      ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
+                      <div>
+                        <div class="text-lg sm:text-xl font-black text-blue-950">${dose.med.name}</div>
+                        <div class="text-sm font-extrabold text-slate-700">Take until: ${getTakeUntilDateStr(calendarSelectedEye, dose.med.number)}</div>
+                      </div>
+                    </div>
+                  `).join("")}
                 </div>
               </div>
             `;
@@ -1165,38 +1262,58 @@
 
           if (isExpired) {
             return `
-              <div class="expired-med-card border-2 rounded-2xl p-3 flex items-center justify-between gap-3">
-                <div class="flex items-center gap-3">
-                  ${renderMedicineImageHTML(dose.med, "w-12 h-14", true)}
-                  <div>
-                    <div class="text-lg font-bold text-slate-600 line-through">
-                      ${formatTime12Hour(dose.scheduledDateTime)} — ${dose.med.shortName}
-                    </div>
-                  </div>
+              <div class="expired-med-card border-2 rounded-2xl p-3.5 space-y-2">
+                <div class="flex items-center justify-between gap-2">
+                  <span class="text-lg font-bold text-slate-600 line-through">
+                    ${isBunch ? `📌 Pinned Bunch (${count} drops) — ` : ""}${formatTime12Hour(bunch.scheduledDateTime)}
+                  </span>
+                  <span class="bg-slate-300 text-slate-600 font-bold px-2.5 py-1 rounded-lg text-xs sm:text-sm">
+                    Expired / Past
+                  </span>
                 </div>
-                <span class="bg-slate-300 text-slate-600 font-bold px-2.5 py-1 rounded-lg text-xs sm:text-sm">
-                  Expired / Past
-                </span>
+                <div class="grid grid-cols-1 ${isBunch ? 'sm:grid-cols-2' : ''} gap-2">
+                  ${bunch.doses.map(dose => `
+                    <div class="flex items-center gap-2.5 bg-slate-100 p-2 rounded-xl">
+                      ${renderMedicineImageHTML(dose.med, "w-10 h-12", true)}
+                      <div>
+                        <div class="text-base font-bold text-slate-600 line-through">${dose.med.shortName}</div>
+                        <div class="text-xs font-semibold text-slate-500">Until: ${getTakeUntilDateStr(calendarSelectedEye, dose.med.number)}</div>
+                      </div>
+                    </div>
+                  `).join("")}
+                </div>
               </div>
             `;
           }
 
           return `
-            <div class="bg-white border-2 border-slate-300 rounded-2xl p-3.5 flex items-center justify-between gap-4">
-              <div class="flex items-center gap-3.5">
-                ${renderMedicineImageHTML(dose.med, "w-14 h-18", false)}
-                <div>
-                  <div class="text-xl sm:text-2xl font-black text-slate-900">
-                    ${formatTime12Hour(dose.scheduledDateTime)}
-                  </div>
-                  <div class="text-lg sm:text-xl font-extrabold text-slate-800">
-                    ${dose.med.name}
-                  </div>
+            <div class="bg-white border-2 ${isBunch ? 'border-indigo-400 bg-indigo-50/30' : 'border-slate-300'} rounded-2xl p-4 space-y-3">
+              <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                <div class="flex items-center gap-2">
+                  <span class="text-xl sm:text-2xl font-black text-slate-900">
+                    ${formatTime12Hour(bunch.scheduledDateTime)}
+                  </span>
+                  ${isBunch ? `
+                    <span class="bg-indigo-700 text-white text-xs sm:text-sm font-black px-3 py-1 rounded-lg">
+                      📌 PINNED BUNCH — ${count} DROPS TOGETHER
+                    </span>
+                  ` : ""}
                 </div>
+                <span class="bg-slate-200 text-slate-800 font-bold px-3 py-1 rounded-xl text-sm">
+                  Upcoming
+                </span>
               </div>
-              <span class="bg-slate-100 text-slate-700 font-bold px-3 py-1 rounded-xl text-sm">
-                Upcoming
-              </span>
+              <div class="grid grid-cols-1 ${isBunch ? 'sm:grid-cols-2' : ''} gap-3">
+                ${bunch.doses.map(dose => `
+                  <div class="bg-white border border-slate-300 rounded-xl p-2.5 flex items-center gap-3">
+                    ${renderMedicineImageHTML(dose.med, "w-14 h-16", false)}
+                    <div>
+                      <div class="text-lg font-extrabold text-slate-900">${dose.med.name}</div>
+                      <div class="text-sm font-bold text-slate-600">Take until: ${getTakeUntilDateStr(calendarSelectedEye, dose.med.number)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
             </div>
           `;
         }).join("");
@@ -1205,7 +1322,7 @@
 
     /**
      * =========================================================================
-     * 7. EYE DASHBOARD RENDERING (CLEAN, HIGH CONTRAST, PULSATING NEXT DROP)
+     * 7. EYE DASHBOARD RENDERING (PINNED BUNCHES, HIGH CONTRAST, PULSATING NEXT)
      * =========================================================================
      */
     function renderEyeDashboard(eyeKey, now) {
@@ -1224,30 +1341,65 @@
       document.getElementById("post-op-day-label").textContent =
         `Surgery: ${formatShortDate(parseLocalDate(eyeCfg.surgeryDate))}`;
 
-      const { recentDose, nextDose } = findNextAndRecentDoses(eyeKey, now);
+      const { recentBunch, nextBunch } = findNextAndRecentBunches(eyeKey, now);
 
-      // Render Hero Next Medicine Card
+      // Render Hero Next Medicine Bunch Card
       const nextMedContent = document.getElementById("next-medicine-content");
-      if (nextDose) {
-        const untilStr = getTakeUntilDateStr(eyeKey, nextDose.med.number);
-        const diffMs = nextDose.scheduledDateTime.getTime() - now.getTime();
+      if (nextBunch) {
+        const diffMs = nextBunch.scheduledDateTime.getTime() - now.getTime();
+        const count = nextBunch.doses.length;
+        const isBunch = count > 1;
+        const timeStr = formatTime12Hour(nextBunch.scheduledDateTime);
+
         nextMedContent.innerHTML = `
-          ${renderMedicineImageHTML(nextDose.med, "w-44 h-56 sm:w-52 sm:h-64", false)}
-          <div class="flex-1 text-center sm:text-left space-y-3">
-            <div class="text-4xl sm:text-5xl font-black text-slate-950">
-              ${formatTime12Hour(nextDose.scheduledDateTime)}
+          <div class="space-y-5">
+            <!-- Time, Date & Countdown Header -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-yellow-100/80 border-2 border-yellow-400 rounded-2xl p-4 sm:p-5">
+              <div>
+                <div class="text-4xl sm:text-5xl font-black text-slate-950">
+                  ${timeStr}
+                </div>
+                <div class="text-lg sm:text-xl font-extrabold text-slate-700 mt-0.5">
+                  ${formatReadableDate(nextBunch.scheduledDateTime)}
+                </div>
+              </div>
+              <div class="text-left sm:text-right">
+                <div class="text-2xl sm:text-3xl font-black text-amber-800">
+                  ${formatCountdown(diffMs)}
+                </div>
+                ${isBunch ? `
+                  <div class="inline-block mt-1 bg-slate-900 text-amber-300 font-black text-sm sm:text-base px-3.5 py-1 rounded-xl">
+                    📌 PINNED BUNCH — ${count} DROPS AT ${timeStr}
+                  </div>
+                ` : ""}
+              </div>
             </div>
-            <div class="text-xl sm:text-2xl font-extrabold text-slate-700">
-              ${formatReadableDate(nextDose.scheduledDateTime)}
-            </div>
-            <div class="text-3xl sm:text-4xl font-black text-blue-950">
-              ${nextDose.med.name}
-            </div>
-            <div class="inline-block bg-yellow-100 border-2 border-yellow-500 text-slate-950 font-black text-lg sm:text-xl px-4 py-2 rounded-2xl">
-              Take until: ${untilStr}
-            </div>
-            <div class="text-xl sm:text-2xl font-black text-amber-800 pt-1">
-              ${formatCountdown(diffMs)}
+
+            ${isBunch ? `
+              <div class="bg-amber-100 border-2 border-amber-500 text-slate-950 font-extrabold text-base sm:text-lg px-4 py-2.5 rounded-2xl flex items-center gap-2">
+                <span>📌</span>
+                <span>PINNED BUNCH — ${count} DROPS AT ${timeStr} (Take together with 5–10 min gap between drops)</span>
+              </div>
+            ` : ""}
+
+            <!-- All Medicines in This Pinned Bunch -->
+            <div class="grid grid-cols-1 ${isBunch ? 'md:grid-cols-2' : ''} gap-4">
+              ${nextBunch.doses.map(dose => {
+                const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                return `
+                  <div class="bg-slate-50 border-2 border-yellow-500 rounded-2xl p-4 flex items-center gap-4 shadow-sm">
+                    ${renderMedicineImageHTML(dose.med, isBunch ? "w-24 h-32 sm:w-28 sm:h-36" : "w-36 h-48 sm:w-44 sm:h-56", false)}
+                    <div class="flex-1 space-y-2">
+                      <div class="text-2xl sm:text-3xl font-black text-blue-950 leading-tight">
+                        ${dose.med.name}
+                      </div>
+                      <div class="inline-block bg-yellow-100 border-2 border-yellow-500 text-slate-950 font-black text-base sm:text-lg px-3.5 py-1.5 rounded-xl">
+                        Take until: ${untilStr}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
             </div>
           </div>
         `;
@@ -1259,23 +1411,33 @@
         `;
       }
 
-      // Render Smaller Recently Taken / Expired Slot Card
+      // Render Smaller Recently Taken / Expired Slot Bunch Card (Greyed Out)
       const recentMedContent = document.getElementById("recent-medicine-content");
-      if (recentDose) {
-        const recentUntilStr = getTakeUntilDateStr(eyeKey, recentDose.med.number);
+      if (recentBunch) {
+        const isBunch = recentBunch.doses.length > 1;
         recentMedContent.innerHTML = `
-          <div class="flex items-center gap-3.5">
-            ${renderMedicineImageHTML(recentDose.med, "w-16 h-20", true)}
-            <div class="space-y-1">
-              <div class="text-lg font-extrabold text-slate-700">
-                ${recentDose.med.name}
-              </div>
-              <div class="text-base font-bold text-slate-600">
-                ${formatTime12Hour(recentDose.scheduledDateTime)} · ${formatShortDate(recentDose.scheduledDateTime)}
-              </div>
-              <div class="text-sm font-bold text-slate-600">
-                Take until: ${recentUntilStr}
-              </div>
+          <div class="space-y-2.5">
+            <div class="text-base font-extrabold text-slate-700 flex items-center justify-between">
+              <span>${formatTime12Hour(recentBunch.scheduledDateTime)} · ${formatShortDate(recentBunch.scheduledDateTime)}</span>
+              ${isBunch ? `<span class="bg-slate-500 text-white text-xs font-black px-2 py-0.5 rounded-lg">📌 Bunch (${recentBunch.doses.length})</span>` : ""}
+            </div>
+            <div class="space-y-2">
+              ${recentBunch.doses.map(dose => {
+                const recentUntilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                return `
+                  <div class="flex items-center gap-3 bg-slate-100/80 p-2 rounded-xl border border-slate-300">
+                    ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
+                    <div>
+                      <div class="text-base font-extrabold text-slate-700 leading-tight">
+                        ${dose.med.name}
+                      </div>
+                      <div class="text-xs sm:text-sm font-bold text-slate-600">
+                        Take until: ${recentUntilStr}
+                      </div>
+                    </div>
+                  </div>
+                `;
+              }).join("")}
             </div>
           </div>
         `;
@@ -1288,144 +1450,200 @@
       }
 
       // -----------------------------------------------------------------------
-      // TODAY'S FULL SCHEDULE TIMELINE
+      // TODAY'S FULL SCHEDULE TIMELINE (GROUPED INTO PINNED BUNCHES)
       // Order: 1. NEXT UP first -> 2. UPCOMING -> (Large Gap) -> 3. COMPLETED
       // -----------------------------------------------------------------------
       document.getElementById("timeline-heading").textContent = `${eyeKey} EYE — Today's Schedule`;
       document.getElementById("timeline-date-badge").textContent = formatReadableDate(now);
 
       const todayDoses = getScheduledDosesForDate(eyeKey, now);
+      const todayBunches = groupDosesIntoBunches(todayDoses);
       const timelineList = document.getElementById("daily-timeline-list");
 
-      if (todayDoses.length === 0) {
+      if (todayBunches.length === 0) {
         timelineList.innerHTML = `
           <div class="p-8 text-center bg-slate-100 rounded-2xl text-xl font-bold text-slate-600">
             No drops scheduled for ${eyeKey} EYE on ${formatReadableDate(now)}.
           </div>
         `;
       } else {
-        const graceCutoffMs = now.getTime() - (5 * 60 * 1000);
-        const nextUpList = [];
-        const upcomingList = [];
-        const completedList = [];
+        const graceCutoffMs = now.getTime() - (10 * 60 * 1000);
+        const nextUpBunches = [];
+        const upcomingBunches = [];
+        const completedBunches = [];
 
-        todayDoses.forEach(dose => {
-          const isNext = nextDose && nextDose.id === dose.id;
-          const isCompleted = !isNext && (dose.isTaken || dose.scheduledDateTime.getTime() < graceCutoffMs);
+        todayBunches.forEach(bunch => {
+          const isNext = nextBunch && nextBunch.bunchKey === bunch.bunchKey;
+          const isCompleted = !isNext && (bunch.isAllTaken || bunch.scheduledDateTime.getTime() < graceCutoffMs);
 
           if (isNext) {
-            nextUpList.push(dose);
+            nextUpBunches.push(bunch);
           } else if (isCompleted) {
-            completedList.push(dose);
+            completedBunches.push(bunch);
           } else {
-            upcomingList.push(dose);
+            upcomingBunches.push(bunch);
           }
         });
 
         let timelineHTML = "";
 
-        // 1. IMMEDIATE NEXT UP MEDICINE FIRST
-        if (nextUpList.length > 0) {
-          timelineHTML += nextUpList.map(dose => {
-            const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+        // 1. IMMEDIATE NEXT UP BUNCH FIRST
+        if (nextUpBunches.length > 0) {
+          timelineHTML += nextUpBunches.map(bunch => {
+            const count = bunch.doses.length;
+            const isBunch = count > 1;
+            const timeStr = formatTime12Hour(bunch.scheduledDateTime);
+            const bunchDoseIds = bunch.doses.map(d => d.id).join(",");
+
             return `
-              <div class="next-row-pulse bg-yellow-50 border-4 border-yellow-500 rounded-2xl p-5 sm:p-6 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-5 w-full sm:w-auto">
-                  ${renderMedicineImageHTML(dose.med, "w-24 h-28 sm:w-28 sm:h-32", false)}
-                  <div>
-                    <span class="inline-block bg-yellow-400 text-slate-950 border border-yellow-600 font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase mb-1">
+              <div class="next-row-pulse bg-yellow-50 border-4 border-yellow-500 rounded-3xl p-5 sm:p-6 space-y-4">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b-2 border-yellow-300">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="bg-yellow-400 text-slate-950 border border-yellow-600 font-black px-3.5 py-1 rounded-xl text-sm sm:text-base uppercase">
                       ▶ NEXT UP
                     </span>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-3xl sm:text-4xl font-black text-slate-950">
-                        ${formatTime12Hour(dose.scheduledDateTime)}
+                    <span class="text-3xl sm:text-4xl font-black text-slate-950">
+                      ${timeStr}
+                    </span>
+                    ${isBunch ? `
+                      <span class="bg-slate-900 text-amber-300 font-black px-3.5 py-1 rounded-xl text-sm sm:text-base">
+                        📌 PINNED BUNCH — ${count} DROPS AT ${timeStr}
                       </span>
-                      ${dose.staggerOffsetMins > 0 ? `<span class="text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
-                    </div>
-                    <div class="text-2xl sm:text-3xl font-black text-blue-950 mt-0.5">
-                      ${dose.med.name}
-                    </div>
-                    <div class="text-lg sm:text-xl font-extrabold text-slate-800 mt-1">
-                      Take until: ${untilStr}
-                    </div>
+                    ` : ""}
                   </div>
+
+                  <button onclick="markBunchAsTaken('${bunchDoseIds}')"
+                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition self-start sm:self-center">
+                    ✓ Mark ${isBunch ? "Bunch" : "Drop"} Taken
+                  </button>
                 </div>
 
-                <div class="flex items-center gap-3 self-end sm:self-center">
-                  <button onclick="markDoseAsTaken('${dose.id}')"
-                    class="bg-emerald-600 hover:bg-emerald-500 text-white font-black text-lg px-5 py-3 rounded-xl shadow cursor-pointer transition">
-                    ✓ Mark Taken
-                  </button>
+                ${isBunch ? `
+                  <div class="text-base sm:text-lg font-extrabold text-amber-950 bg-amber-200/75 px-4 py-2 rounded-xl">
+                    📌 Take these ${count} medicines together at ${timeStr} (keep 5–10 min gap between drops)
+                  </div>
+                ` : ""}
+
+                <div class="grid grid-cols-1 ${isBunch ? 'md:grid-cols-2' : ''} gap-4">
+                  ${bunch.doses.map(dose => {
+                    const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                    return `
+                      <div class="bg-white border-2 border-yellow-400 rounded-2xl p-4 flex items-center gap-4">
+                        ${renderMedicineImageHTML(dose.med, "w-20 h-24 sm:w-24 sm:h-28", false)}
+                        <div>
+                          <div class="text-xl sm:text-2xl font-black text-blue-950">
+                            ${dose.med.name}
+                          </div>
+                          <div class="text-base sm:text-lg font-extrabold text-slate-800 mt-1">
+                            Take until: ${untilStr}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
                 </div>
               </div>
             `;
           }).join("");
         }
 
-        // 2. REMAINING UPCOMING MEDICINES
-        if (upcomingList.length > 0) {
-          timelineHTML += upcomingList.map(dose => {
-            const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
-            return `
-              <div class="bg-white border-2 border-slate-300 rounded-2xl p-4 flex flex-col sm:flex-row items-center justify-between gap-4">
-                <div class="flex items-center gap-4 w-full sm:w-auto">
-                  ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
-                  <div>
-                    <div class="flex flex-wrap items-center gap-2">
-                      <span class="text-2xl sm:text-3xl font-black text-slate-900">
-                        ${formatTime12Hour(dose.scheduledDateTime)}
-                      </span>
-                      ${dose.staggerOffsetMins > 0 ? `<span class="text-xs sm:text-sm font-extrabold bg-amber-200 text-amber-950 px-2.5 py-0.5 rounded-lg">+${dose.staggerOffsetMins}m gap</span>` : ""}
-                    </div>
-                    <div class="text-xl sm:text-2xl font-extrabold text-slate-800 mt-0.5">
-                      ${dose.med.name}
-                    </div>
-                    <div class="text-base sm:text-lg font-bold text-slate-600 mt-0.5">
-                      Take until: ${untilStr}
-                    </div>
-                  </div>
-                </div>
+        // 2. REMAINING UPCOMING BUNCHES
+        if (upcomingBunches.length > 0) {
+          timelineHTML += upcomingBunches.map(bunch => {
+            const count = bunch.doses.length;
+            const isBunch = count > 1;
+            const timeStr = formatTime12Hour(bunch.scheduledDateTime);
 
-                <div class="self-end sm:self-center">
+            return `
+              <div class="rounded-3xl p-4 sm:p-5 space-y-3 border-4 ${isBunch ? 'border-indigo-400 bg-indigo-50/40 shadow-md' : 'border-slate-300 bg-white'}">
+                <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 border-b-2 ${isBunch ? 'border-indigo-200' : 'border-slate-200'}">
+                  <div class="flex flex-wrap items-center gap-2.5">
+                    <span class="text-2xl sm:text-3xl font-black text-slate-950">
+                      ${timeStr}
+                    </span>
+                    ${isBunch ? `
+                      <span class="bg-indigo-700 text-white font-black px-3.5 py-1 rounded-xl text-sm sm:text-base">
+                        📌 PINNED BUNCH — ${count} DROPS AT ${timeStr}
+                      </span>
+                    ` : ""}
+                  </div>
                   <span class="bg-slate-200 text-slate-800 font-extrabold px-3 py-1 rounded-xl text-base">
                     Upcoming
                   </span>
                 </div>
+
+                ${isBunch ? `
+                  <div class="text-sm sm:text-base font-bold text-indigo-950 bg-indigo-100/80 px-3.5 py-1.5 rounded-xl">
+                    📌 Pinned together — Take with 5–10 min gap between drops
+                  </div>
+                ` : ""}
+
+                <div class="grid grid-cols-1 ${isBunch ? 'md:grid-cols-2' : ''} gap-3.5">
+                  ${bunch.doses.map(dose => {
+                    const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                    return `
+                      <div class="bg-white border-2 border-slate-200 rounded-2xl p-3.5 flex items-center gap-4">
+                        ${renderMedicineImageHTML(dose.med, "w-16 h-20", false)}
+                        <div>
+                          <div class="text-xl sm:text-2xl font-extrabold text-slate-900">
+                            ${dose.med.name}
+                          </div>
+                          <div class="text-base sm:text-lg font-bold text-slate-600 mt-0.5">
+                            Take until: ${untilStr}
+                          </div>
+                        </div>
+                      </div>
+                    `;
+                  }).join("")}
+                </div>
               </div>
             `;
           }).join("");
         }
 
-        // 3. LARGE VISUAL GAP & COMPLETED MEDICINES AT THE VERY END
-        if (completedList.length > 0) {
+        // 3. LARGE VISUAL GAP & COMPLETED BUNCHES AT THE VERY END
+        if (completedBunches.length > 0) {
           timelineHTML += `
-            <div class="mt-12 pt-8 border-t-4 border-dashed border-slate-300 space-y-3">
+            <div class="mt-12 pt-8 border-t-4 border-dashed border-slate-300 space-y-4">
               <div class="text-sm sm:text-base font-black uppercase tracking-wider text-slate-500 px-1">
                 Completed / Time Passed Earlier Today
               </div>
-              ${completedList.map(dose => {
-                const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+              ${completedBunches.map(bunch => {
+                const count = bunch.doses.length;
+                const isBunch = count > 1;
+                const timeStr = formatTime12Hour(bunch.scheduledDateTime);
+
                 return `
-                  <div class="expired-med-card border-2 rounded-2xl p-3.5 flex flex-col sm:flex-row items-center justify-between gap-3">
-                    <div class="flex items-center gap-3.5 w-full sm:w-auto">
-                      ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
-                      <div>
-                        <div class="text-lg sm:text-xl font-bold text-slate-600 line-through">
-                          ${formatTime12Hour(dose.scheduledDateTime)}
-                        </div>
-                        <div class="text-base sm:text-lg font-bold text-slate-600">
-                          ${dose.med.name}
-                        </div>
-                        <div class="text-sm font-semibold text-slate-500">
-                          Take until: ${untilStr}
-                        </div>
+                  <div class="expired-med-card border-2 rounded-2xl p-4 space-y-2.5">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-2 border-b border-slate-300">
+                      <div class="flex items-center gap-2">
+                        <span class="text-lg sm:text-xl font-bold text-slate-600 line-through">
+                          ${timeStr}
+                        </span>
+                        ${isBunch ? `<span class="bg-slate-400 text-white text-xs font-black px-2.5 py-0.5 rounded-lg">📌 Pinned Bunch (${count})</span>` : ""}
                       </div>
+                      <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
+                        ${bunch.isAllTaken ? '✓ Taken' : 'Time Expired'}
+                      </span>
                     </div>
 
-                    <div class="self-end sm:self-center">
-                      <span class="bg-slate-300 text-slate-600 font-bold px-3 py-1 rounded-xl text-sm">
-                        ${dose.isTaken ? '✓ Taken' : 'Time Expired'}
-                      </span>
+                    <div class="grid grid-cols-1 ${isBunch ? 'md:grid-cols-2' : ''} gap-2.5">
+                      ${bunch.doses.map(dose => {
+                        const untilStr = getTakeUntilDateStr(eyeKey, dose.med.number);
+                        return `
+                          <div class="flex items-center gap-3 bg-slate-100 p-2.5 rounded-xl">
+                            ${renderMedicineImageHTML(dose.med, "w-12 h-16", true)}
+                            <div>
+                              <div class="text-base sm:text-lg font-bold text-slate-600">
+                                ${dose.med.name}
+                              </div>
+                              <div class="text-sm font-semibold text-slate-500">
+                                Take until: ${untilStr}
+                              </div>
+                            </div>
+                          </div>
+                        `;
+                      }).join("")}
                     </div>
                   </div>
                 `;
@@ -1472,25 +1690,34 @@
       updateAllUI();
     }
 
+    function markBunchAsTaken(commaSeparatedIds) {
+      const nowIso = new Date().toISOString();
+      commaSeparatedIds.split(",").forEach(id => {
+        if (id) takenDosesMap[id] = nowIso;
+      });
+      try {
+        localStorage.setItem("cataract_taken_doses_v3", JSON.stringify(takenDosesMap));
+      } catch (e) {}
+      showToast("Pinned Bunch Marked as Taken! Next medicine updated.");
+      updateAllUI();
+    }
+
     function toggleSimPanel() {
       const panel = document.getElementById("sim-panel");
-      panel.classList.toggle("hidden");
-      if (!panel.classList.contains("hidden")) {
-        const now = getNow();
-        const localISO = new Date(now.getTime() - now.getTimezoneOffset() * 60000).toISOString().slice(0, 16);
-        document.getElementById("sim-datetime-input").value = localISO;
-        panel.scrollIntoView({ behavior: "smooth" });
-      }
+      if (panel) panel.classList.toggle("hidden");
     }
 
     function applySimulatedTime() {
-      const val = document.getElementById("sim-datetime-input").value;
-      if (!val) return;
-      simulatedDateTime = new Date(val);
+      const input = document.getElementById("sim-datetime-input");
+      if (!input || !input.value) {
+        showToast("Please select a date and time first.");
+        return;
+      }
+      simulatedDateTime = new Date(input.value);
       calendarViewYear = simulatedDateTime.getFullYear();
       calendarViewMonth = simulatedDateTime.getMonth();
       calendarSelectedDateKey = toDateKey(simulatedDateTime);
-      showToast(`Testing Date/Time: ${formatReadableDate(simulatedDateTime)} ${formatTime12Hour(simulatedDateTime)}`);
+      showToast("Simulated Date/Time applied!");
       updateAllUI();
     }
 
